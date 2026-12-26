@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>Ink · 封面排版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue","PingFang SC",sans-serif;display:grid;gap:18px}
+header{width:1086px;height:362px;position:relative;overflow:hidden;background:#ffefd7;color:#072e75}
+header img{width:100%;position:absolute;inset:0}
+header article{position:relative;top:48px;left:55px}
+header small,aside,section label {display:flex;align-items:center;font:600 16px Menlo,monospace;letter-spacing:2.1px}
+header small:before,section label:before,aside:before{content:"";display:inline-block;width:29px;height:3px;margin-right:14px;background:currentColor}
+h1{margin:7px 0 12px -6px;font:bold italic 182px/.98 Georgia,serif;letter-spacing:-12px}
+h1 span{margin-left:6px;color:#f64c17}
+header p{font-size:31px;font-weight:600;letter-spacing:3px;margin:0}
+section{display:flex;align-items:center;width:1086px;position:relative;height:268px;color:var(--ink);background-color:var(--paper);overflow:hidden}
+section:before{position:absolute;content:"";inset:0;background:radial-gradient(currentColor .9px,transparent 1px) 0 0 / 13px 13px;opacity:.23;mask-image:linear-gradient(100deg,transparent 49%,black)}
+section article{margin-left:52px;position:relative}
+section h2{font-weight:700;letter-spacing:-2.1px;font-size:62px;margin:14px 0 10px;color:#121f37}
+section p{font-size:26px;margin:0;letter-spacing:1px;font-weight:500}
+section svg{position:absolute;width:277px;right:64px;top:17px}
+section.mini{width:540px;height:214px;border-radius:14px}
+.mini article{margin-left:27px}
+.mini h2{font-size:32px;letter-spacing:0;margin:21px 0 5px}
+.mini p{font:500 19px "Helvetica Neue",sans-serif;letter-spacing:0}
+.mini label{font-size:15px;letter-spacing:1px}
+.mini label:before{width:19px;margin-right:10px;height:2px}
+.mini svg{width:210px;top:21px;right:17px}
+section.feature{height:236px;border-radius:14px}
+.feature h2{font-size:36px;letter-spacing:-.7px;margin:12px 0 13px}
+.feature p{font-size:22px}
+.feature svg{width:245px;top:17px;right:80px}
+.feature article{margin-left:34px}
+.feature b{margin-top:14px;font-size:18px;display:block}
+</style>
+<header><img src="assets/trail.png" alt=""><article>
+<small>INK110 &nbsp; / &nbsp; 行者</small>
+<h1>Ink<span>.</span></h1>
+<p>设计实验与创作工具</p>
+</article></header>
+<script type="module">
+import {projects} from './assets/projects.js'
+import {plate} from './assets/plates.js'
+projects.forEach(({id,name,title,tag,task,color,paper},i)=>{
+  for (let kind of ['cover', i?'mini':'feature']){
+    const section=document.createElement('section')
+    section.className=kind
+    section.id=kind+i
+    section.style='--paper:'+paper+';--ink:'+color
+    const mini=kind==='mini', featured=kind==='feature'
+    section.innerHTML=`<article>
+    <label>${mini?'0'+(i+1)+' &nbsp; / &nbsp; '+tag:featured?'01 &nbsp; / &nbsp; INTERACTIVE':'INK &nbsp; / &nbsp; 0'+(i+1)+' &nbsp; / &nbsp; '+tag}</label>
+    <h2>${mini?title:featured?name+' · '+title:name}</h2>
+    <p>${mini?name:featured?'1,000 条商品，17 条有误。其余 983 条该立即生效吗？':task}</p>
+    ${featured?'<b>动手试一试 &nbsp; ↗</b>':''}</article>${plate(i,color,paper,kind+i+'lines')}`
+    document.body.append(section)
+  }
+})
+</script></html>
