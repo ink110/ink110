@@ -1,89 +1,278 @@
-import { projects } from './assets/projects.js'
-import { plate } from './assets/plates.js'
+import { projects, lab } from './assets/projects.js?v=3'
+import {
+  slides,
+  notes,
+  chapters,
+  excerpts,
+  mast,
+  feature,
+  jump,
+  scene,
+  host,
+  dest,
+  choices,
+  labels,
+  initial,
+  ico,
+  demos,
+  orders,
+  audit,
+} from './art.js?v=3'
+const $ = (s) => document.querySelector(s)
+const pageHeader = $('header'),
+  gallery = $('#gallery')
+pageHeader.innerHTML = mast()
+$('#ink-ux-lab').innerHTML = feature()
+$('.jump').innerHTML = jump()
+$('#index').innerHTML = ['全部', '内容创作', '工作效率']
+  .map(
+    (name, n) =>
+      '<button data-category="' + n + '" aria-pressed="' + (n === 0) + '">' + name + '</button>',
+  )
+  .join('')
+gallery.innerHTML = projects
+  .map((p, i) =>
+    i
+      ? '<article class="project" id="' +
+        p.id +
+        '" data-group="' +
+        p.group +
+        '" data-id="' +
+        i +
+        '">' +
+        scene(i) +
+        '<div class="cardtop"><h3>' +
+        p.title +
+        '</h3><a href="' +
+        host(p) +
+        '">' +
+        p.name +
+        ico('out') +
+        '</a></div><p>' +
+        p.desc +
+        (i === 1 || i === 3
+          ? '<button class="zoom">' + (i === 1 ? '展开讲稿' : '放大试读') + ico('out') + '</button>'
+          : '') +
+        '</p>' +
+        '<div class="tail">' +
+        (i === 6
+          ? '<button class="export">' + ico('down') + '下载待办</button>'
+          : choices(labels[i], initial[i])) +
+        '<a href="' +
+        dest(p) +
+        '" ' +
+        (i === 3 || i === 5 ? 'download' : '') +
+        '>' +
+        p.action +
+        ico(i === 3 || i === 5 ? 'down' : 'out') +
+        '</a></div></article>'
+      : '',
+  )
+  .join('')
 
-const index = document.querySelector('#index')
-const detail = document.querySelector('#detail')
-const number = i => String(i + 1).padStart(2, '0')
-const demos = [
-  {
-    choices: ['独立商品资料', '整批统一调价'],
-    view: i => `<div class="stat"><strong>${i ? 0 : 983}</strong><b> / 1,000 条已生效</b></div>
-        <div class="meter"><div style="width:${i ? 0 : 98.3}%"></div></div>
-        <p>${i ? '通过校验的 983 条也要等。整批调价需要同时生效，否则同一组商品会出现两套价格。' : '每条资料可以独立生效。只需修正出错的 17 条，重试时也只提交这 17 条。'}</p>`,
-  },
-  {
-    choices: ['第 1 页', '第 2 页', '第 3 页'],
-    view: i => `<div class="sync"><div class="screen"><small>电脑 · 0${i + 1} / 03</small><b>${['共享屏幕时，让讲稿只留在手机里','口播存在 Markdown 里','双击启动文件，扫码即可开讲'][i]}</b></div>
-      <div class="phone"><small>手机 0${i + 1}</small>${['大家好，今天演示的是 HTML 随动手机提词方案。','改动文字时完全不会破坏 HTML 里的排版和动效。','手机打开链接就能跟着翻页了，谢谢大家。'][i]}</div></div>`,
-  },
-  {
-    choices: ['需求', '系统', '复盘'],
-    view: i => `<div class="reading"><small>林舟 · 思维操作系统 &nbsp; / &nbsp; 0${number(i)}</small>
-      <h4>${['用户说的需求不是真需求','把复杂留给系统','一次失败的改版复盘'][i]}</h4>
-      <p>${['她真正想完成的是「把三份数据合成一张表」，导出慢只是这个动作里最扎眼的一环。如果只加按钮，她还是要复制三次。','我们做一个审批流，最省事的做法是让用户自己选审批人、自己填流程。系统很简单，但每个新用户都要学一遍组织架构。','第一，原假设是什么？我们假设用户希望集中。但访谈里没人说他们希望「同时」处理这五件事。'][i]}</p></div>`,
-  },
-  {
-    choices: ['Qwen3-ASR', 'Whisper'],
-    view: i => `<div class="speech"><div aria-hidden="true" class="wave">${Array.from({length:54},(_,j)=>`<i style="height:${5 + 34 * Math.abs(Math.sin(j*.84)*Math.cos(j*.21))}px"></i>`).join('')}</div>
-      <p>今天讨论的是设计评审<mark>${i?',':'。'}</mark>先把笔记导入<strong>Obsidian</strong>。</p>
-      <small>本地测试 · 合成语音 · 项目词表含 Obsidian</small></div>`,
-  },
-  {
-    choices: ['需要确认', '等待输入', '全部完成'],
-    view: i => `<div class="tasks"><small>菜单栏预览 &nbsp; · &nbsp; ${['1 个等你处理 · 1 个运行中','1 个等待输入 · 1 个运行中','暂无活跃任务'][i]}</small>
-      <p><i class="signal" data-s="${i}"></i>整理讲稿 <b>${['等你处理','等待输入','已完成'][i]}</b></p>
-      <p><i class="signal" data-s="${i===2 ? 2 : 1}"></i>生成预览 <b>${i===2?'已完成':'运行中'}</b></p></div>`,
-  },
-  {
-    choices: ['附件存储顺序', '正文引用顺序'],
-    view: i => `<div class="images">${(i?['PNG','GIF','PNG']:['GIF','PNG']).map((s,n)=>`<div><span class="pic ${s}">${s}</span><small>${n===2?'复用第 1 张':(i?'引用 ':'附件 ')+(n+1)}</small></div>`).join('')}</div><p>${i?'按正文引用标识找到文件，三处引用只需要两个附件。':'如果只看附件顺序，第一张就会放错。'}</p>`,
-  },
-  {
-    choices: [],
-    view: () => `<div class="audit"><small id="progress">已核对 0 / 3</small>${['修复目录里失效的笔记链接','补齐第 3 篇文章的图片','把遗漏的两篇笔记加入索引'].map(x=>`<label><input type="checkbox"><span>${x}</span></label>`).join('')}</div>`,
-  }
-]
-
-index.innerHTML = projects.map((p,i)=>`<a href="#${p.id}" style="--ink:${p.color};--paper:${p.paper}"><small>${number(i)}</small>
-  <div><b>${p.title}</b><span>${p.name}</span></div><em>↗</em></a>`).join('')
-
-function render() {
-  const i = Math.max(0, projects.findIndex(p => p.id === location.hash.slice(1)))
-  const p = projects[i], demo = demos[i]
-  const repo = 'https://github.com/ink110/' + p.id
-  const target = p.href || repo + (p.path.startsWith('#') ? '' : '/') + p.path
-  document.querySelector('#next').href = '#' + projects[(i+1)%projects.length].id
-  document.title = p.name + ' · Ink 作品索引'
-  Array.from(index.children).forEach((link,j) => {
-    if (i===j) link.setAttribute('aria-current','page')
-    else link.removeAttribute('aria-current')
-  })
-  detail.style = '--ink:'+p.color+';--paper:'+p.paper
-  detail.innerHTML = `<div class="lead"><div><small>${number(i)} &nbsp; / &nbsp; ${p.tag}</small><h3>${p.task}</h3><p>${p.desc}</p></div>${plate(i,p.color,p.paper)}</div>
-    <section>
-      ${demo.choices.length?`<div class="choices" role="group" aria-label="选择演示状态">${demo.choices.map((x,n)=>`<button type="button" data-mode="${n}">${x}</button>`).join('')}</div>`:''}
-      <div id="sample" aria-live="polite"></div>
-    </section>
-    <div class="actions"><a class="cta" href="${target}" ${i===2?'download':''}>${p.action} ${i===2?'↓':'↗'}</a><a href="${repo}">GitHub 源码 ↗</a></div>`
-  const buttons = detail.querySelectorAll('[data-mode]')
-  function show(n) {
-    buttons.forEach((button,k)=>button.setAttribute('aria-pressed', String(k===n)))
-    detail.querySelector('#sample').innerHTML = demo.view(n)
-    if(i===0) detail.querySelector('.cta').href = target+'/'+n+'/'+n
-  }
-  buttons.forEach((btn,n)=>btn.onclick=()=>show(n))
-  show(0)
-  if(location.hash) {
-    const mobile = matchMedia('(max-width: 760px)').matches
-    const top = document.querySelector('#projects')
-    if(mobile || top.getBoundingClientRect().top<0 || detail.getBoundingClientRect().bottom>innerHeight)
-      top.scrollIntoView({block:'start'})
-    if(mobile) index.children[i].scrollIntoView({inline:'center',block:'nearest'})
-  }
+let page = 0,
+  scope = 1,
+  selected = new Set([0, 1, 2, 3])
+const board = $('.orders-wrap')
+function visibleOrders() {
+  return [0, 1, 2, 3].map((i) => page * 4 + i)
 }
-detail.addEventListener('change', () => {
-  const progress = document.querySelector('#progress')
-  if(progress) progress.textContent = '已核对 '+detail.querySelectorAll('input:checked').length+' / 3'
+function update() {
+  const focused = document.activeElement.dataset
+  board.innerHTML = orders(selected, page, scope)
+  const count = visibleOrders().filter((n) => selected.has(n)).length
+  $('[data-order="page"]').indeterminate = count > 0 && count < 4
+  if (focused.page || focused.order) {
+    const key = focused.page ? 'page' : 'order'
+    board.querySelector('[data-' + key + '="' + focused[key] + '"]').focus({ preventScroll: true })
+  }
+  $('.complete').href = lab + 'lab/selection/' + scope + '/' + scope
+}
+function pageSelect() {
+  const ids = visibleOrders(),
+    clear = ids.every((i) => selected.has(i))
+  ids.forEach((n) => (clear ? selected.delete(n) : selected.add(n)))
+}
+board.onchange = (e) => {
+  const n = e.target.dataset.order
+  if (n === 'page') pageSelect()
+  else if (n !== undefined) e.target.checked ? selected.add(+n) : selected.delete(+n)
+  update()
+}
+board.onclick = (e) => {
+  const button = e.target.closest('button')
+  if (!button) return
+  if (button.hasAttribute('data-page')) {
+    const n = Number(button.dataset.page)
+    if (page !== n && !scope) selected.clear()
+    page = n
+  } else if (scope)
+    selected = selected.size === 12 ? new Set() : new Set(Array.from({ length: 12 }, (_, i) => i))
+  else pageSelect()
+  update()
+}
+$('.scope').onclick = (e) => {
+  const button = e.target.closest('button')
+  if (!button || scope === Number(button.dataset.scope)) return
+  scope = Number(button.dataset.scope)
+  document
+    .querySelectorAll('[data-scope]')
+    .forEach((el) => el.setAttribute('aria-pressed', el === button))
+  selected = new Set(visibleOrders())
+  update()
+}
+document.body.insertAdjacentHTML(
+  'beforeend',
+  '<dialog aria-labelledby="batch"><h3 id="batch">批量导入<button aria-label="关闭">×</button></h3><p>1,000 条商品中有 17 条缺少编号。通过校验的商品应该先上线吗？</p>' +
+    choices(['独立商品资料', '整批统一调价'], 0, 'batch') +
+    '<div class="result" aria-live="polite"></div></dialog>',
+)
+const dialog = $('dialog')
+function batch(n) {
+  dialog.querySelectorAll('[data-batch]').forEach((b, i) => b.setAttribute('aria-pressed', i === n))
+  $('.result').innerHTML =
+    '<div class="stats"><span>导入总数<b>1,000</b></span><span>通过校验<b>983</b></span><span>实际生效<b>' +
+    (n ? 0 : 983) +
+    '</b></span></div><p>' +
+    (n
+      ? '整批调价需要同时生效。即使 983 条已经通过，也要等另外 17 条修复，再一起提交。'
+      : '每条记录可以独立生效。先发布 983 条，修正后只需要重试另外 17 条。') +
+    '</p><a href="' +
+    lab +
+    'lab/import/' +
+    n +
+    '/' +
+    n +
+    '">进入导入实验 ' +
+    ico('out') +
+    '</a>'
+}
+$('#more').onclick = () => {
+  batch(0)
+  dialog.showModal()
+}
+dialog.querySelector('h3 button').onclick = () => dialog.close()
+dialog.querySelectorAll('[data-batch]').forEach((b, i) => (b.onclick = () => batch(i)))
+
+const sound = new Audio('assets/review.mp3')
+sound.preload = 'metadata'
+function drawAudio() {
+  const button = $('.listen')
+  if (!button) return
+  const time = sound.ended ? 0 : sound.currentTime
+  const t = Math.min(time / 4.742, 1)
+  const bars = document.querySelectorAll('.track rect')
+  bars.forEach((el, i) => el.classList.toggle('played', i / bars.length < t))
+  $('.elapsed').textContent = '00:0' + time.toFixed(2)
+  button.setAttribute('aria-label', sound.paused ? '播放合成样音' : '暂停合成样音')
+  button.innerHTML = ico(sound.paused ? 'play' : 'pause')
+}
+;['play', 'pause', 'timeupdate', 'ended'].forEach((ev) => sound.addEventListener(ev, drawAudio))
+function filter(group) {
+  for (const card of gallery.children) card.hidden = !!group && Number(card.dataset.group) !== group
+  if ($('#voice-to-text').hidden) sound.pause()
+  for (const b of $('#index').children)
+    b.setAttribute('aria-pressed', +b.dataset.category === group)
+}
+$('#index').onclick = (e) => {
+  const b = e.target.closest('button')
+  if (b) filter(+b.dataset.category)
+}
+const inputs = [...gallery.querySelectorAll('.checklist input')]
+gallery.onchange = () =>
+  ($('#progress').textContent = '已核对 ' + inputs.filter((el) => el.checked).length + ' / 3')
+$('.export').onclick = () => {
+  const text = audit.map((s, i) => '- [' + (inputs[i].checked ? 'x' : ' ') + '] ' + s).join('\n')
+  const url = URL.createObjectURL(
+    new Blob(['# 知识库检查 · 示例待办\n\n' + text + '\n'], {
+      type: 'text/markdown;charset=utf-8',
+    }),
+  )
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = 'ink-checklist.md'
+  anchor.click()
+  setTimeout(() => URL.revokeObjectURL(url), 5000)
+}
+gallery.addEventListener('click', async (e) => {
+  const b = e.target.closest('button')
+  if (!b) return
+  const card = b.closest('.project'),
+    i = +card.dataset.id
+  if (b.classList.contains('zoom')) {
+    openRead(card, i)
+    return
+  }
+  if (b.classList.contains('listen')) {
+    if (!sound.paused) {
+      sound.pause()
+      return
+    }
+    try {
+      await sound.play()
+    } catch {
+      card.querySelector('p').innerHTML =
+        '浏览器无法播放。<a href="assets/review.mp3" download>下载合成样音</a>'
+    }
+    return
+  }
+  const n = Number(b.dataset.mode ?? b.dataset.chapter)
+  if (!Number.isInteger(n)) return
+  card
+    .querySelectorAll('[data-mode]')
+    .forEach((btn, k) => btn.setAttribute('aria-pressed', k === n))
+  card.querySelector('.content').innerHTML = demos[i](n)
+  if (b.hasAttribute('data-chapter'))
+    card.querySelectorAll('[data-chapter]')[n].focus({ preventScroll: true })
+  if (i === 2) drawAudio()
 })
-addEventListener('hashchange',render)
-render()
+function reveal() {
+  const id = location.hash.slice(1)
+  if (!id) return
+  const target = document.getElementById(id)
+  if (!target) return
+  if (target.hidden) filter(0)
+  target.scrollIntoView({ block: 'start' })
+}
+addEventListener('hashchange', reveal)
+requestAnimationFrame(reveal)
+const fullNotes = [
+  '大家好，今天演示的是 HTML 随动手机提词方案。\n\n' + notes[0],
+  notes[1] +
+    '\n\n［停顿约 3 秒，用鼠标点击电脑右下角翻到下一页。］\n\n你可以选择同 Wi-Fi 直连，或者在不方便连同一个网络时切换到加密的公网中转。',
+  '平时准备上台前，只需要双击生成好的启动文件，' + notes[2],
+]
+const reader = document.createElement('dialog')
+reader.setAttribute('aria-labelledby', 'readtitle')
+reader.className = 'reader'
+document.body.append(reader)
+function openRead(card, i) {
+  let n = +card.querySelector('[data-mode][aria-pressed=true]').dataset.mode
+  reader.innerHTML =
+    '<h3 id="readtitle">' +
+    (i === 1 ? '演讲稿' : '示例书稿') +
+    '<button aria-label="关闭" class="close">×</button></h3><section aria-live="polite"></section>' +
+    choices(labels[i], n, 'read')
+  const present = () => {
+    reader.querySelector('section').innerHTML =
+      '<h4>' +
+      (i === 1 ? slides[n].replace('<br>', '') : chapters[n]) +
+      '</h4><p>' +
+      (i === 1 ? fullNotes[n] : excerpts[n]) +
+      '</p>'
+    reader
+      .querySelectorAll('[data-read]')
+      .forEach((b, k) => b.setAttribute('aria-pressed', k === n))
+  }
+  present()
+  reader.querySelector('.close').onclick = () => reader.close()
+  reader.querySelectorAll('[data-read]').forEach(
+    (b, k) =>
+      (b.onclick = () => {
+        n = k
+        card.querySelectorAll('[data-mode]')[n].click()
+        present()
+      }),
+  )
+  reader.showModal()
+}

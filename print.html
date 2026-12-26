@@ -1,72 +1,389 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8">
-<title>Ink · 封面排版</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:"Helvetica Neue","PingFang SC",sans-serif;display:grid;gap:18px}
-header{width:1086px;height:362px;position:relative;overflow:hidden;background:#ffefd7;color:#072e75}
-header img{width:100%;position:absolute;inset:0}
-header article{position:relative;top:48px;left:55px}
-header small,aside,section label {display:flex;align-items:center;font:600 16px Menlo,monospace;letter-spacing:2.1px}
-header small:before,section label:before,aside:before{content:"";display:inline-block;width:29px;height:3px;margin-right:14px;background:currentColor}
-h1{margin:7px 0 12px -6px;font:bold italic 182px/.98 Georgia,serif;letter-spacing:-12px}
-h1 span{margin-left:6px;color:#f64c17}
-header p{font-size:31px;font-weight:600;letter-spacing:3px;margin:0}
-section{display:flex;align-items:center;width:1086px;position:relative;height:268px;color:var(--ink);background-color:var(--paper);overflow:hidden}
-section:before{position:absolute;content:"";inset:0;background:radial-gradient(currentColor .9px,transparent 1px) 0 0 / 13px 13px;opacity:.23;mask-image:linear-gradient(100deg,transparent 49%,black)}
-section article{margin-left:52px;position:relative}
-section h2{font-weight:700;letter-spacing:-2.1px;font-size:62px;margin:14px 0 10px;color:#121f37}
-section p{font-size:26px;margin:0;letter-spacing:1px;font-weight:500}
-section svg{position:absolute;width:277px;right:64px;top:17px}
-section.mini{width:540px;height:214px;border-radius:14px}
-.mini article{margin-left:27px}
-.mini h2{font-size:32px;letter-spacing:0;margin:21px 0 5px}
-.mini p{font:500 19px "Helvetica Neue",sans-serif;letter-spacing:0}
-.mini label{font-size:15px;letter-spacing:1px}
-.mini label:before{width:19px;margin-right:10px;height:2px}
-.mini svg{width:210px;top:21px;right:17px}
-section.feature{height:236px;border-radius:14px}
-.feature h2{font-size:36px;letter-spacing:-.7px;margin:12px 0 13px}
-.feature p{font-size:22px}
-.feature svg{width:245px;top:17px;right:80px}
-.feature article{margin-left:34px}
-.feature b{margin-top:14px;font-size:18px;display:block}
-
-section.phone{width:330px;height:224px;border-radius:16px}
-.phone article{margin:0;width:100%;text-align:center}
-.phone label{position:absolute;top:19px;left:19px;font-size:20px;letter-spacing:0}
-.phone label:before,.phone p,.phone b{display:none}
-.phone svg{width:178px;top:9px;right:76px}
-.phone h2{font-size:31px;letter-spacing:0;margin:152px 0 0}
-section.spot{width:688px;height:240px;border-radius:16px}
-.spot article{margin-left:28px;width:415px}
-.spot label{display:none}
-.spot svg{width:204px;right:17px;top:36px}
-.spot h2{font-size:36px;letter-spacing:0;margin:0 0 9px}
-.spot p{font-size:26px;letter-spacing:0;line-height:1.4}
-.spot b{display:block;margin-top:10px;font-size:24px}
-</style>
-<header><img src="assets/trail.png" alt=""><article>
-<small>INK110 &nbsp; / &nbsp; 行者</small>
-<h1>Ink<span>.</span></h1>
-<p>设计实验与创作工具</p>
-</article></header>
-<script type="module">
-import {projects} from './assets/projects.js'
-import {plate} from './assets/plates.js'
-projects.forEach(({id,name,title,tag,task,color,paper},i)=>{
-  for (let kind of ['cover', i?'mini':'feature',i?'phone':'spot']){
-    const section=document.createElement('section')
-    section.className=kind
-    section.id=kind+i
-    section.style='--paper:'+paper+';--ink:'+color
-    const mini=kind==='mini'||kind==='phone', featured=kind==='feature'||kind==='spot'
-    section.innerHTML=`<article>
-    <label>${kind==='phone'?'0'+(i+1):mini?'0'+(i+1)+' &nbsp; / &nbsp; '+tag:featured?'01 &nbsp; / &nbsp; INTERACTIVE':'INK &nbsp; / &nbsp; 0'+(i+1)+' &nbsp; / &nbsp; '+tag}</label>
-    <h2>${kind==='spot'?'Ink UX Lab':mini?title:featured?name+' · '+title:name}</h2>
-    <p>${mini?name: kind==='spot'?'1,000 条商品，17 条有误。<br>其余 983 条该立即生效吗？':featured?'1,000 条商品，17 条有误。其余 983 条该立即生效吗？':task}</p>
-    ${featured?'<b>动手试一试 &nbsp; ↗</b>':''}</article>${plate(i,color,paper,kind+i+'lines')}`
-    document.body.append(section)
-  }
-})
-</script></html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <title>Ink 作品集 · GitHub 封面</title>
+  <link rel="stylesheet" href="shelf.css?v=3" />
+  <style>
+    body.print {
+      display: grid;
+      gap: 20px;
+      width: 1120px;
+    }
+    .sheet {
+      container-type: inline-size;
+      width: 1080px;
+      color: var(--dark);
+      background: white;
+    }
+    .sheet header {
+      height: 93px;
+      padding: 0 1.1% 0 0.6%;
+    }
+    .sheet .logo {
+      font-size: 28px;
+      gap: 16px;
+    }
+    .folio {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.035em;
+    }
+    .sheet header .logo span {
+      font-size: 23px;
+      color: #2d3344;
+    }
+    .sheet .hero {
+      border-radius: 1.4cqw;
+    }
+    .sheet .pitch p {
+      font-size: 2.02cqw;
+    }
+    .sheet .eyebrow {
+      font-size: 1.8cqw;
+    }
+    .sheet .primary {
+      font-size: 1.93cqw;
+    }
+    .sheet .cursor {
+      right: -3.92cqw;
+    }
+    .sheet .pitch {
+      padding-left: 5.5cqw;
+    }
+    .narrow {
+      width: 540px;
+    }
+    .narrow header {
+      height: 70px;
+      padding: 0;
+    }
+    .narrow .logo {
+      font-size: 23px;
+      gap: 9px;
+    }
+    .narrow .logo span {
+      font-size: 20px !important;
+    }
+    .narrow .folio {
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+    .narrow .hero {
+      border-radius: 3.4cqw;
+      padding-top: 6cqw;
+    }
+    .narrow .primary {
+      position: absolute;
+      top: 7.1cqw;
+      right: 6cqw;
+      margin: 0;
+      padding: 0;
+      font-size: 3.7cqw;
+      color: #fff;
+      background: none;
+    }
+    .narrow .eyebrow {
+      font-size: 3.84cqw;
+    }
+    .narrow .pitch {
+      padding: 0;
+    }
+    .narrow .pitch p {
+      font-size: 4.12cqw;
+    }
+    .narrow .pitch p br {
+      display: block;
+    }
+    .narrow .pitch p {
+      font-size: 3.88cqw;
+    }
+    .narrow .cursor {
+      right: -4.54cqw;
+    }
+    .tile {
+      background: #fff;
+      width: 544px;
+      padding-bottom: 17px;
+      container-type: inline-size;
+      overflow: hidden;
+    }
+    .tile .scene {
+      border-radius: 14px;
+    }
+    .by {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 5px 0 3px;
+    }
+    .by h3 {
+      font-size: 29.5px;
+      line-height: 1.35;
+      letter-spacing: -0.035em;
+    }
+    .by .ico {
+      font-size: 27px;
+      color: var(--accent);
+    }
+    .by small {
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      display: block;
+      color: #505968;
+      margin-top: 4px;
+    }
+    .tiny {
+      width: 375px;
+      padding-bottom: 15px;
+    }
+    .tiny h3 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+    }
+    .tiny .by {
+      padding: 14px 2px 0;
+    }
+    .tiny .by small {
+      font-size: 22px;
+    }
+    .tiny .by .ico {
+      font-size: 26px;
+    }
+    .poster {
+      align-items: center;
+      display: grid;
+      position: relative;
+      grid-template-columns: 48% 52%;
+      width: 1080px;
+      min-height: 370px;
+      overflow: hidden;
+      background: #f4f6fa;
+      border-radius: 16px;
+      isolation: isolate;
+    }
+    .poster .copy {
+      padding-left: 46px;
+      position: relative;
+      z-index: 2;
+    }
+    .poster .label {
+      font-size: 61px;
+      line-height: 1.08;
+      letter-spacing: -0.046em;
+      font-weight: 600;
+      margin: 33px 0 14px;
+    }
+    .poster .sentence {
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+    }
+    .poster .stamp {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      font-size: 19px;
+      font-weight: 550;
+      line-height: 1;
+    }
+    .stamp .ink {
+      width: 53px;
+    }
+    .stamp b {
+      font-weight: 500;
+      border-left: 1px solid #7f879499;
+      padding-left: 18px;
+    }
+    .poster .scene {
+      position: static;
+      border-radius: 0;
+    }
+    .poster .scene:before {
+      width: 52%;
+      left: auto;
+    }
+    .poster .content {
+      position: relative;
+      z-index: 1;
+    }
+    .poster .scene:after {
+      content: '';
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background: inherit;
+    }
+    .poster:has(.sc2) {
+      color: white;
+    }
+    .poster:has(.sc2) .ink path:first-child {
+      fill: #92bfff;
+    }
+    .poster:has(.sc2) .stamp b {
+      border-color: #d3deff85;
+    }
+    .poster .sc2 .recorder {
+      left: 3%;
+      right: 10%;
+    }
+    .poster .sc4:before {
+      width: 58%;
+      right: 0;
+      clip-path: polygon(0 100%, 90% 0, 100% 0, 100% 12%, 30% 100%);
+    }
+    .poster .sc4 .menubar {
+      background: linear-gradient(90deg, transparent, #f2f5ffce 38%);
+    }
+    .poster:has(.sc4) .copy {
+      color: #131f38;
+    }
+    .poster .sc4 .tray {
+      width: 76%;
+    }
+    .poster .sc5 .note {
+      right: 9%;
+      left: 5%;
+    }
+    #poster1 .label {
+      font-size: 46px;
+    }
+    #poster4 .label {
+      font-size: 55px;
+    }
+    #poster5 .label {
+      font-size: 49px;
+    }
+    #poster0 {
+      color: white;
+      background: linear-gradient(115deg, #123ff6, #3d65ff);
+    }
+    #poster0 .ink path:first-child {
+      fill: #b9d7ff;
+    }
+    #poster0 .stamp b {
+      border-color: #cedaff9e;
+    }
+    #poster0 .board {
+      padding: 32px 65px 32px 35px;
+    }
+    #poster0 .label {
+      font-size: 76px;
+    }
+    #poster0:before {
+      position: absolute;
+      content: '';
+      inset: 0;
+      background:
+        linear-gradient(90deg, #ffffff20 1px, transparent 1px),
+        linear-gradient(0deg, #ffffff20 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(90deg, transparent 20%, black 80%);
+    }
+    #poster0 .sentence {
+      font-size: 24px;
+    }
+    #poster0 .example {
+      margin-top: 24px;
+      font-size: 21px;
+      font-weight: 550;
+    }
+    #poster0 .example .ico {
+      margin-left: 12px;
+    }
+    #poster0 .cursor {
+      position: absolute;
+      width: 45px;
+      left: 32%;
+      bottom: 3%;
+      transform: rotate(-4deg);
+    }
+    @media (prefers-color-scheme: dark) {
+      html,
+      body {
+        background: #0d1117;
+      }
+      .dark {
+        background: #0d1117;
+        color: #f0f6fc;
+      }
+      .dark header .logo span,
+      .dark .by small {
+        color: #c9d1d9;
+      }
+      .dark .by .ico {
+        color: #91b9ff;
+      }
+      .dark .ink path:first-child {
+        fill: #658dff;
+      }
+    }
+  </style>
+  <body class="print">
+    <script type="module">
+      import { projects } from './assets/projects.js?v=3'
+      import { mark, ico, mast, feature, scene, orders } from './art.js?v=3'
+      const add = (html) => document.body.insertAdjacentHTML('beforeend', html)
+      for (const small of [false, true]) {
+        const suffix = small ? '-small' : ''
+        add(
+          '<div class="sheet ' +
+            (small ? 'narrow' : '') +
+            '" id="sheet' +
+            suffix +
+            '"><header>' +
+            mast(true) +
+            '</header>' +
+            feature(true) +
+            '</div>',
+        )
+        projects.forEach((p, i) => {
+          if (!i) return
+          add(
+            '<div id="tile' +
+              i +
+              suffix +
+              '" class="tile ' +
+              (small ? 'tiny' : '') +
+              '">' +
+              scene(i, i === 6 ? 1 : undefined) +
+              '<div class="by"><div><h3>' +
+              (small ? p.title : p.line) +
+              '</h3><small>' +
+              p.name +
+              '</small></div>' +
+              ico('out') +
+              '</div></div>',
+          )
+        })
+      }
+      projects.forEach((p, i) => {
+        const text = i ? p.line : '24 个交互实验与 20 个设计工具'
+        const extra = i ? '' : '<div class="example">试试跨页全选' + ico('out') + '</div>'
+        add(
+          '<div class="poster" id="poster' +
+            i +
+            '"><div class="copy"><div class="stamp">' +
+            mark +
+            '<b>' +
+            p.title +
+            '</b></div><div class="label">' +
+            p.name +
+            '</div><div class="sentence">' +
+            text +
+            '</div>' +
+            extra +
+            '</div>' +
+            (i
+              ? scene(i, i === 6 ? 1 : undefined)
+              : '<div class="board"><div class="orders-wrap">' +
+                orders() +
+                document.querySelector('.cursor').outerHTML +
+                '</div></div>') +
+            '</div>',
+        )
+      })
+    </script>
+  </body>
+</html>
