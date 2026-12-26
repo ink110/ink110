@@ -42,7 +42,7 @@ export function mast(isCover = false) {
   return (
     '<a class="logo" href="#top">' +
     mark +
-    '<b>行者</b><span>UI 设计师</span></a>' +
+    '<b>行者</b><span>UX 设计师</span></a>' +
     (isCover
       ? '<span class="folio">交互设计　/　创作工具</span>'
       : '<nav><a href="#ink-ux-lab">设计实验</a><a href="#tools">开源工具</a><a href="' +
