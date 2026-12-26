@@ -31,6 +31,20 @@ section.feature{height:236px;border-radius:14px}
 .feature svg{width:245px;top:17px;right:80px}
 .feature article{margin-left:34px}
 .feature b{margin-top:14px;font-size:18px;display:block}
+
+section.phone{width:330px;height:224px;border-radius:16px}
+.phone article{margin:0;width:100%;text-align:center}
+.phone label{position:absolute;top:19px;left:19px;font-size:20px;letter-spacing:0}
+.phone label:before,.phone p,.phone b{display:none}
+.phone svg{width:178px;top:9px;right:76px}
+.phone h2{font-size:31px;letter-spacing:0;margin:152px 0 0}
+section.spot{width:688px;height:240px;border-radius:16px}
+.spot article{margin-left:28px;width:415px}
+.spot label{display:none}
+.spot svg{width:204px;right:17px;top:36px}
+.spot h2{font-size:36px;letter-spacing:0;margin:0 0 9px}
+.spot p{font-size:26px;letter-spacing:0;line-height:1.4}
+.spot b{display:block;margin-top:10px;font-size:24px}
 </style>
 <header><img src="assets/trail.png" alt=""><article>
 <small>INK110 &nbsp; / &nbsp; 行者</small>
@@ -41,16 +55,16 @@ section.feature{height:236px;border-radius:14px}
 import {projects} from './assets/projects.js'
 import {plate} from './assets/plates.js'
 projects.forEach(({id,name,title,tag,task,color,paper},i)=>{
-  for (let kind of ['cover', i?'mini':'feature']){
+  for (let kind of ['cover', i?'mini':'feature',i?'phone':'spot']){
     const section=document.createElement('section')
     section.className=kind
     section.id=kind+i
     section.style='--paper:'+paper+';--ink:'+color
-    const mini=kind==='mini', featured=kind==='feature'
+    const mini=kind==='mini'||kind==='phone', featured=kind==='feature'||kind==='spot'
     section.innerHTML=`<article>
-    <label>${mini?'0'+(i+1)+' &nbsp; / &nbsp; '+tag:featured?'01 &nbsp; / &nbsp; INTERACTIVE':'INK &nbsp; / &nbsp; 0'+(i+1)+' &nbsp; / &nbsp; '+tag}</label>
-    <h2>${mini?title:featured?name+' · '+title:name}</h2>
-    <p>${mini?name:featured?'1,000 条商品，17 条有误。其余 983 条该立即生效吗？':task}</p>
+    <label>${kind==='phone'?'0'+(i+1):mini?'0'+(i+1)+' &nbsp; / &nbsp; '+tag:featured?'01 &nbsp; / &nbsp; INTERACTIVE':'INK &nbsp; / &nbsp; 0'+(i+1)+' &nbsp; / &nbsp; '+tag}</label>
+    <h2>${kind==='spot'?'Ink UX Lab':mini?title:featured?name+' · '+title:name}</h2>
+    <p>${mini?name: kind==='spot'?'1,000 条商品，17 条有误。<br>其余 983 条该立即生效吗？':featured?'1,000 条商品，17 条有误。其余 983 条该立即生效吗？':task}</p>
     ${featured?'<b>动手试一试 &nbsp; ↗</b>':''}</article>${plate(i,color,paper,kind+i+'lines')}`
     document.body.append(section)
   }
