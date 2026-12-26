@@ -172,7 +172,7 @@ export function jump() {
     lab +
     'library">' +
     ico('layer') +
-    '全部 24 个实验</a><a href="' +
+    '全部 30 个实验</a><a href="' +
     lab +
     'work">' +
     ico('slide') +
