@@ -1,4 +1,4 @@
-<a href="https://ink110.github.io/ink110/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ink110/ink110/main/assets/profile-hero-dark.png"><img width="100%" src="assets/profile-hero.png" alt="行者 Ink · UX 设计师。深度思考 / AI 实践。遇到真问题，就用 AI 做成工具；分享 AI 实践经验，也借 AI 学习开发与跨领域知识。"></picture></a>
+<a href="https://ink110.github.io/ink110/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ink110/ink110/main/assets/profile-hero-dark.png"><img width="100%" src="assets/profile-hero.png" alt="陈浮 · UX 设计师。深度思考 / AI 实践。遇到真问题，就用 AI 做成工具；分享 AI 实践经验，也借 AI 学习开发与跨领域知识。"></picture></a>
 
 <p align="center">
   <strong><a href="https://ink110.github.io/ink110/">作品主页 ↗</a></strong>　·　
