@@ -35,14 +35,14 @@ export function ico(key) {
   )
 }
 export const mark =
-  '<svg viewBox="0 0 343 182" class="ink" fill="currentColor" aria-label="Ink" role="img"><path fill="#214bfa" d="M0 0H43V39H0Z"/><path d="M0 51H43V182H0Z M55 51H96V69C105 55 120 47 140 47C171 47 188 66 188 97V182H145V108C145 90 139 81 124 81C109 81 98 91 98 110V182H55Z M200 0H243V97L285 51H337L286 103L343 182H291L256 131L243 144V182H200Z"/></svg>'
+  '<img class="review-mark" src="assets/mark.svg" alt="" width="36" height="36">'
 const cursor =
   '<svg viewBox="0 0 46 56" class="cursor" aria-hidden="true"><path d="M5 4L41 29L24 32L16 51Z" fill="#0e111a" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg>'
 export function mast(isCover = false) {
   return (
     '<a class="logo" href="#top">' +
     mark +
-    '<b>陈浮</b><span>UX 设计师</span></a>' +
+    '<b>设计评审实战</b></a>' +
     (isCover
       ? '<span class="folio">交互设计　/　创作工具</span>'
       : '<nav><a href="#ink-ux-lab">设计实验</a><a href="#tools">AI 实践</a><a href="' +
@@ -137,7 +137,7 @@ export function feature(print = false) {
     '<div class="hero"><div class="pitch">' +
     '<div class="eyebrow"><span class="lablogo">' +
     ico('layer') +
-    '</span> Ink UX Lab <i></i> 交互实验 01</div>' +
+    '</span> 交互设计实验室 <i></i> 交互实验 01</div>' +
     '<h1>点击<span class="select-word">全选<i></i><i></i><i></i><i></i>' +
     cursor +
     '</span><br>会选中几条？</h1>' +
