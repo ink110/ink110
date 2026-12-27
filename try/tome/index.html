@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="../../assets/practice/tome-mark.svg" type="image/svg+xml">
   <title>改版之前 · Tome 样书试读</title>
   <meta name="description" content="从林舟的三次分享，读到四个产品设计问题。比较两个合并方案的不同结果，逐段回查原话。人物与案例均为虚构。">
   <style>
@@ -20,8 +21,8 @@
     :focus-visible { outline:2px solid var(--red); outline-offset:5px }
     header,footer,header div { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap }
     header { padding:22px 0; border-bottom:1px solid var(--ink); font-size:14px }
-    .brand { font:bold 40px/.95 Georgia,serif; letter-spacing:-.07em }
-    .brand b,.chapter,summary,nav a[aria-current] { color:var(--red) }
+    .brand img { display:block; width:134px; height:auto }
+    .chapter,summary,nav a[aria-current] { color:var(--red) }
     header .download { font-weight:600 }
     main { display:grid; grid-template-columns:218px minmax(0,686px); justify-content:space-between; align-items:start; gap:48px; padding:clamp(44px,5vw,70px) 0 60px }
     aside { position:sticky; top:40px }
@@ -66,7 +67,7 @@
 </head>
 <body>
   <header>
-    <div><a class="brand" href="https://github.com/ink110/tome" aria-label="Tome 项目">tome<b>.</b></a></div>
+    <div><a class="brand" href="https://github.com/ink110/tome" aria-label="Tome 项目"><img src="../../assets/practice/tome.svg" alt="Tome" width="386" height="128"></a></div>
     <div>
       <a href="../../#tome">返回作品</a>
       <a class="download" href="https://raw.githubusercontent.com/ink110/tome/main/examples/mini-demo/study/sample.epub">下载 EPUB ↓</a>

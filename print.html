@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <title>Ink · 个人主页配图</title>
 <link rel="stylesheet" href="shelf.css?v=5">
-<link rel="stylesheet" href="practice.css?v=5">
+<link rel="stylesheet" href="practice.css?v=6">
 <style>
 body.print {background:transparent;width:1200px}
 #banner{padding:0 36px 26px;background:white;color:#101424;font-family:var(--font)}
@@ -50,7 +50,7 @@ body.print {background:transparent;width:1200px}
 </div></div></div>
 <div id="tiles"></div>
 <script type="module">
-import { artwork, mark } from './art.js?v=5'
+import { artwork, mark } from './art.js?v=6'
 import { projects } from './assets/projects.js?v=5'
 document.querySelector('.logo').insertAdjacentHTML('afterbegin',mark)
 document.querySelector('#tiles').innerHTML=projects.map(artwork).join('')

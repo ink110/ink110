@@ -179,7 +179,7 @@ export function jump() {
 export function artwork(project) {
   const book = project.id === 'tome'
   const logo = book
-    ? '<span class="tome-type">tome<span>.</span></span>'
+    ? '<img class="tome-type" alt="Tome" src="assets/practice/tome.svg">'
     : '<img class="neat-type" alt="Neat Freak" src="assets/practice/neat-freak.svg">'
   return `<div class="art ${project.id}-art">
     <div class="signature">${logo}<span class="visit">${ico('out')}</span></div>

@@ -1,5 +1,5 @@
 import { projects, lab } from './assets/projects.js?v=5'
-import { mast, feature, jump, projectCard, choices, ico, orders } from './art.js?v=5'
+import { mast, feature, jump, projectCard, choices, ico, orders } from './art.js?v=6'
 const $ = (s) => document.querySelector(s)
 const pageHeader = $('header'),
   gallery = $('#gallery')

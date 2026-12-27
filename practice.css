@@ -19,8 +19,7 @@
   align-items:center;
   justify-content:space-between;
 }
-.tome-type {font:700 8.7cqw/1 'Helvetica Neue',sans-serif;letter-spacing:-.075em;margin-top:-1cqw}
-.tome-type span {color:#ee522a}
+.tome-type {width:26.5cqw}
 .neat-type {width:33cqw}
 .visit {display:grid;place-items:center;width:7.2cqw;height:7.2cqw;border-radius:50%;background:#fff9;font-size:3.7cqw;transition:transform .25s}
 .art h3 {position:absolute;top:19.7%;left:6.2%;font-size:5.7cqw;font-weight:650;letter-spacing:-.045em;line-height:1.24}
