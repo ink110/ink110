@@ -15,7 +15,7 @@
 内置示例无需密钥。[评自己的稿](https://ink110.github.io/ink-design-skills/#new)请先给截图脱敏，自备 API Key。内容会发给你选择的模型服务，可能产生费用。
 
 <p align="center">
-  <a href="https://ink110.github.io/ink-ux-lab/?lang=zh#lab/type/1/0"><img width="49%" src="https://raw.githubusercontent.com/ink110/ink-ux-lab/main/.github/cover.png" alt="Ink UX Lab · 打开车票信息层级实验"></a>&nbsp;<a href="https://ink110.github.io/behind-the-ui/#demo/start"><img width="49%" src="https://raw.githubusercontent.com/ink110/behind-the-ui/main/docs/cover.png" alt="界面背后 · 到模拟柜台验收一笔咖啡订单"></a>
+  <a href="https://ink110.github.io/ink-ux-lab/?lang=zh#lab/import"><img width="49%" src="https://raw.githubusercontent.com/ink110/ink-ux-lab/main/.github/cover.png" alt="Ink UX Lab · 30 个交互实验，先试批量导入"></a>&nbsp;<a href="https://ink110.github.io/behind-the-ui/#demo/start"><img width="49%" src="https://raw.githubusercontent.com/ink110/behind-the-ui/main/docs/cover.png" alt="界面背后 · 到模拟柜台验收一笔咖啡订单"></a>
 </p>
 
 **[Ink UX Lab](https://github.com/ink110/ink-ux-lab)　1,000 条里错了 17 条，剩下的能不能用？** 单独更新商品资料可以先发 983 条，统一调价却可能一条都不能发。[切换规则看结果](https://ink110.github.io/ink-ux-lab/?lang=zh#lab/import)，再[带走导入检查清单](https://ink110.github.io/ink-ux-lab/?lang=zh#checklist/import)。
@@ -28,7 +28,7 @@
   <a href="https://ink110.github.io/ink110/try/tome/"><img width="49%" src="assets/focus-tome.png" alt="Tome · 翻开《当 AI 比我快》，看一个问题怎样变成书"></a>&nbsp;<a href="https://ink110.github.io/ink110/try/neat-freak/"><img width="49%" src="assets/focus-neat-freak.png" alt="Neat Freak · 找出大文件，收好小零碎"></a>
 </p>
 
-**[Tome](https://github.com/ink110/tome)　AI 一口气给我十版，我怎么知道哪版做对了？** 我把这个困惑、一次收藏复盘和两项研究编成五章。每章都能翻回原话和出处。[看成书过程，读《当 AI 比我快》↗](https://ink110.github.io/ink110/try/tome/)
+**[Tome](https://github.com/ink110/tome)　AI 一口气给我十版，我怎么知道哪版做对了？** 我带着这个困惑，把一次收藏复盘和两项研究编成五章。你能查研究原文，还能带走一张直接发给 AI 的交接单。[看成书过程，读《当 AI 比我快》↗](https://ink110.github.io/ink110/try/tome/)
 
 **[Neat Freak](https://github.com/ink110/neat-freak)　桌面太乱，先收哪一堆？** 按数量找出 24 张截图，按大小找到 4.20 GiB 预览缓存。先看用途和整理预览，再决定怎么处理。[用模拟桌面试一次 ↗](https://ink110.github.io/ink110/try/neat-freak/) 不读取你的文件。
 
