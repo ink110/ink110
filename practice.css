@@ -1,0 +1,50 @@
+/* The web gallery and the GitHub profile use the same artwork. */
+.cover, .art { display:block; width:100% }
+.cover { border-radius:22px; overflow:hidden }
+.art {
+  position:relative;
+  container-type:inline-size;
+  aspect-ratio:560 / 480;
+  isolation:isolate;
+  overflow:hidden;
+  text-align:left;
+  border-radius:22px;
+  color:#161e23;
+}
+.signature {
+  position:absolute;
+  inset:6.6% 6.2% auto;
+  height:8cqw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.tome-type {font:700 8.7cqw/1 'Helvetica Neue',sans-serif;letter-spacing:-.075em;margin-top:-1cqw}
+.tome-type span {color:#ee522a}
+.neat-type {width:33cqw}
+.visit {display:grid;place-items:center;width:7.2cqw;height:7.2cqw;border-radius:50%;background:#fff9;font-size:3.7cqw;transition:transform .25s}
+.art h3 {position:absolute;top:19.7%;left:6.2%;font-size:5.7cqw;font-weight:650;letter-spacing:-.045em;line-height:1.24}
+.tome-art {background:radial-gradient(ellipse at 55% 53%,#f0ede4 0%,#e9e5db 72%,#e6e2d8)}
+.neat-freak-art {background:radial-gradient(ellipse at 50% 60%,white 0%,#f3f6ff 57%,#e7edff 100%);color:#10172d}
+.object {position:absolute;inset:30% 0 0;z-index:-1;transition:transform .36s ease-out}
+.object img {display:block;position:absolute;max-width:none;width:auto}
+.tome-art .object img {
+  height:102%;
+  top:-1%;
+  left:50%;
+  transform:translateX(-74.5%);
+  mask-image:linear-gradient(90deg,transparent 46%,black 51%,black 97%,transparent),
+    linear-gradient(180deg,transparent,black 5%,black 95%,transparent);
+  mask-composite:intersect;
+}
+.neat-freak-art .object img {height:91%;left:50%;top:3%;transform:translateX(-50%);mix-blend-mode:multiply}
+.art.neat-freak-art .object {mix-blend-mode:multiply}
+.project {display:flex;flex-direction:column}
+.project .tail {margin-top:auto;padding-top:17px}
+.project .tail a:first-child {font-size:16px}
+.project .tail a:last-child {color:var(--hint);font-weight:500}
+.project>p {margin-top:20px;font-size:16px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .cover:hover .visit,.cover:focus-visible .visit {transform:translate(2px,-2px);background:white}
+  .cover:hover .object,.cover:focus-visible .object {transform:translateY(-1%) scale(1.025)}
+}

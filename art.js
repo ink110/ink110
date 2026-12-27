@@ -1,4 +1,4 @@
-import { lab, github, projects } from './assets/projects.js?v=3'
+import { lab, github } from './assets/projects.js?v=5'
 
 const paths = {
   arrow: 'M4 12H20M13 5L20 12L13 19',
@@ -45,7 +45,7 @@ export function mast(isCover = false) {
     '<b>行者</b><span>UX 设计师</span></a>' +
     (isCover
       ? '<span class="folio">交互设计　/　创作工具</span>'
-      : '<nav><a href="#ink-ux-lab">设计实验</a><a href="#tools">开源工具</a><a href="' +
+      : '<nav><a href="#ink-ux-lab">设计实验</a><a href="#tools">AI 实践</a><a href="' +
         github.slice(0, -1) +
         '">GitHub ' +
         ico('out') +
@@ -53,16 +53,6 @@ export function mast(isCover = false) {
   )
 }
 export const num = (n) => String(n).padStart(2, '0')
-export const host = (p) => github + p.id
-export const dest = (p) => p.href || host(p) + (p.path.startsWith('#') ? '' : '/') + p.path
-export const wave = [
-  12, 25, 90, 93, 92, 94, 77, 25, 25, 23, 88, 86, 82, 81, 88, 54, 25, 26, 30, 84, 86, 74, 72, 76,
-  93, 91, 84, 83, 87, 84, 86, 81, 59, 44, 48, 47, 84, 85, 75, 46, 50, 50, 82, 89, 83, 45, 18, 29,
-  81, 87, 87, 77, 25, 16, 34, 30, 68, 86, 93, 95, 50, 50, 48, 66, 79, 73, 64, 55, 36, 14, 3, 0, 0,
-  0, 0, 0, 1, 13, 31, 32, 57, 91, 86, 78, 84, 84, 36, 72, 88, 88, 84, 65, 29, 7, 65, 78, 72, 55, 24,
-  23, 52, 89, 85, 78, 31, 31, 94, 84, 82, 74, 73, 74, 78, 92, 88, 88, 81, 42, 70, 83, 48, 25, 9, 8,
-  19, 19, 36, 89, 87, 76, 31, 76, 86, 81, 80, 79, 81, 69, 67, 61, 49, 22, 1, 0, 0, 0, 0, 0,
-]
 const amounts = [256, 896, 258, 120, 859, 650, 480, 620, 760, 228, 121, 699]
 const pick = (label, name, on) =>
   '<label class="pick"><input aria-label="' +
@@ -185,168 +175,26 @@ export function jump() {
     '试试批量导入</button>'
   )
 }
-export const chapters = ['用户说的需求不是真需求', '把复杂留给系统', '一次失败的改版复盘']
-export const excerpts = [
-  '她真正想完成的是「把三份数据合成一张表」，导出慢只是这个动作里最扎眼的一环。如果只加按钮，她还是要复制三次。',
-  '我们做一个审批流，最省事的做法是让用户自己选审批人、自己填流程。系统很简单，但每个新用户都要学一遍组织架构。',
-  '第一，原假设是什么？我们假设用户希望集中。但访谈里没人说他们希望「同时」处理这五件事。',
-]
-export const slides = [
-  '共享屏幕时，<br>讲稿只留在手机里',
-  '改讲稿，<br>不用动幻灯片',
-  '双击启动，<br>扫码即可开讲',
-]
-export const notes = [
-  '共享屏幕的时候，电脑上只显示干净的幻灯片画面，而我们的口播台词只出现在自己的手机上。',
-  '这套工具把口播拆成了一份纯 Markdown 文档，改动文字时完全不会破坏 HTML 里的排版和动效。',
-  '电脑自动弹出演示页，手机打开链接就能跟着翻页了，谢谢大家。',
-]
-const topIcons = '<span class="os">' + ico('wifi') + ico('power') + '</span>'
-export const audit = [
-  '修复「评审记录」里的失效链接',
-  '补齐「交互规范」中的缺失图片',
-  '把遗漏的两篇笔记加入索引',
-]
-export const demos = [
-  null,
-  (n = 0) =>
-    '<div class="laptop"><div class="lid"><div class="slide"><small>演示画面　' +
-    num(n + 1) +
-    ' / 03</small><b>' +
-    slides[n] +
-    '</b><div class="sline"><i style="width:' +
-    ((n + 1) * 100) / 3 +
-    '%"></i></div></div></div><div class="base"></div></div><div class="phone"><div class="glass"><div class="speaking"><span>口播稿</span><span>' +
-    num(n + 1) +
-    ' / 03</span></div><p>' +
-    notes[n] +
-    '</p><b>建议用时　' +
-    (n === 1 ? '00:45' : '00:30') +
-    '</b></div></div>',
-  (n = 0) =>
-    '<div class="recorder"><div class="rec-title">' +
-    ico('mic') +
-    ' 设计评审.wav <span>本地转写</span></div><div class="audio-controls"><button class="listen" aria-label="播放合成样音">' +
-    ico('play') +
-    '</button><div class="track"><svg viewBox="0 0 444 100" preserveAspectRatio="none" aria-hidden="true">' +
-    wave
-      .map(
-        (v, i) =>
-          '<rect x="' +
-          i * 3 +
-          '" y="' +
-          (49 - v / 2) +
-          '" width="1.85" rx=".85" height="' +
-          (v + 2) +
-          '"/>',
-      )
-      .join('') +
-    '</svg><div class="ruler"><span class="elapsed">00:00</span><span>00:04.74</span></div></div></div><div class="transcription"><small>' +
-    (n ? 'Whisper' : 'Qwen3-ASR') +
-    '</small>今天讨论的是设计评审<mark>' +
-    (n ? ',' : '。') +
-    '</mark>先把笔记导入<span>Obsidian</span>。</div></div>',
-  (n = 0) =>
-    '<div class="binding"><div class="leaf toc"><small>林舟 · 思维操作系统</small><strong>目录</strong>' +
-    chapters
-      .map(
-        (c, k) =>
-          '<button data-chapter="' +
-          k +
-          '" aria-pressed="' +
-          (k === n) +
-          '"><b>' +
-          num(k + 1) +
-          '</b><span>' +
-          c +
-          '</span></button>',
-      )
-      .join('') +
-    '</div><div class="leaf excerpt"><small>第' +
-    ['一', '二', '三'][n] +
-    '章</small><h4>' +
-    chapters[n] +
-    '</h4><p>' +
-    excerpts[n] +
-    '</p><em>' +
-    num(n + 1) +
-    '</em></div></div>',
-  (n = 0) =>
-    '<div class="menubar"><strong>' +
-    ico('bell') +
-    ' ' +
-    ['1 个等你处理', '1 个等待输入', '暂无活跃任务'][n] +
-    '</strong>' +
-    topIcons +
-    ' 10:24</div><div class="tray"><b>Claude Dispatch</b>' +
-    [
-      ['首页改版', '等你处理', '等待输入', '已完成'],
-      ['生成预览', '运行中', '运行中', '已完成'],
-      ['整理设计规范', '已完成', '已完成', '已完成'],
-    ]
-      .map(
-        (row) =>
-          '<div><i class="led s' +
-          ['等你处理', '等待输入', '运行中', '已完成'].indexOf(row[1 + n]) +
-          '"></i>' +
-          row[0] +
-          '<span>' +
-          row[1 + n] +
-          '</span></div>',
-      )
-      .join('') +
-    '</div>',
-  (n = 0) =>
-    '<div class="note"><div class="note-heading">' +
-    ico('doc') +
-    ' ' +
-    (n ? 'Obsidian · 正文顺序' : 'ENEX · 附件顺序') +
-    '</div><div class="noteimgs">' +
-    (n ? ['presenter', 'reader', 'presenter'] : ['reader', 'presenter'])
-      .map(
-        (s, k) =>
-          '<div><img class="thumb" alt="' +
-          (s === 'reader' ? '电子书' : '演示现场') +
-          '" src="assets/' +
-          s +
-          '.jpg"><small>' +
-          (k === 2 ? '复用第 1 张' : s === 'reader' ? '电子书' : '演示现场') +
-          '</small></div>',
-      )
-      .join('') +
-    '</div><p>' +
-    (n ? '三处插图，只需保存两张图片。' : '附件顺序和正文顺序不同。') +
-    '</p></div>',
-  (n = 0) =>
-    '<div class="checklist"><div class="check-heading">' +
-    ico('list') +
-    ' 知识库检查 <span id="progress">已核对 ' +
-    n +
-    ' / 3</span></div>' +
-    audit
-      .map(
-        (s, j) =>
-          '<label><input type="checkbox" ' +
-          (j < n ? 'checked' : '') +
-          '><span>' +
-          s +
-          '</span>' +
-          ico(['link', 'photo', 'doc'][j]) +
-          '</label>',
-      )
-      .join('') +
-    '</div>',
-]
-export const initial = [0, 0, 0, 0, 0, 1, 0]
-export const labels = [
-  [],
-  ['第 1 页', '第 2 页', '第 3 页'],
-  ['Qwen3-ASR', 'Whisper'],
-  ['需求', '系统', '复盘'],
-  ['需要确认', '等待输入', '全部完成'],
-  ['附件顺序', '正文顺序'],
-  [],
-]
-export function scene(i, n = initial[i]) {
-  return '<div class="scene sc' + i + '"><div class="content">' + demos[i](n) + '</div></div>'
+
+export function artwork(project) {
+  const book = project.id === 'tome'
+  const logo = book
+    ? '<span class="tome-type">tome<span>.</span></span>'
+    : '<img class="neat-type" alt="Neat Freak" src="assets/practice/neat-freak.svg">'
+  return `<div class="art ${project.id}-art">
+    <div class="signature">${logo}<span class="visit">${ico('out')}</span></div>
+    <h3>${project.line}</h3>
+    <div class="object"><img src="assets/practice/${book ? 'book.png' : 'folder.webp'}" alt="${book ? '《改版之前》样书和四章目录' : '蓝色文件夹收起海岛短片的灯塔照片'}"></div>
+  </div>`
+}
+
+export function projectCard(project) {
+  return `<article class="project" id="${project.id}">
+    <a href="${github + project.id}" class="cover" aria-label="查看 ${project.name} 项目">${artwork(project)}</a>
+    <p>${project.desc}</p>
+    <div class="tail">
+      <a href="${project.href}">${project.sample} ${ico('arrow')}</a>
+      <a href="${github + project.id}">${project.name} ${ico('out')}</a>
+    </div>
+  </article>`
 }
