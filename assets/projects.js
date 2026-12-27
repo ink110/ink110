@@ -4,10 +4,10 @@ export const projects = [
   {
     id: 'tome',
     name: 'Tome',
-    line: '把零散的分享，编成一本书',
+    line: '带着一个问题，把收藏读成书',
     desc: '从一位博主或一个问题出发，把文章、视频和笔记编成一本书。可以导入微信读书，也能随时翻回原话和出处。',
-    sample: '试读《改版之前》',
-    href: 'try/tome/#ch2',
+    sample: '试读《当 AI 比我快》',
+    href: 'try/tome/',
   },
   {
     id: 'neat-freak',

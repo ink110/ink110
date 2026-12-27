@@ -1,0 +1,145 @@
+:root {
+  --ink:#202922; --dim:#565d54; --rule:#2029222c; --oat:#ebe8de; --red:#b03c18;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,serif;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--oat); color:var(--ink); font-synthesis:none;
+}
+* {box-sizing:border-box}
+body, h1,h2,h3,blockquote,p,ol,figure {margin:0}
+a {color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+button,summary {font:inherit;color:inherit;cursor:pointer}
+a:hover, summary:hover {color:var(--red)}
+:focus-visible {outline:3px solid var(--red);outline-offset:5px}
+[hidden] {display:none!important}
+[id] {scroll-margin-top:70px}
+.skip {position:absolute;top:-100px;background:#fff;padding:1em;z-index:8}
+.skip:focus {top:8px;left:8px}
+.wide {width:min(1160px,88%);margin:auto}
+header .wide,nav,footer,.edition .wide,.reading .wide,.flip,.actions,.key {display:flex;align-items:center;justify-content:space-between;gap:20px}
+header .wide {height:90px;border-bottom:1px solid var(--rule)}
+header img {width:143px;display:block}
+header a,footer a,nav a,.solid,.edition a,.contents li a,.flip a {text-decoration:none;font-weight:550}
+header nav {font-size:15px;gap:32px}
+.opening {display:grid;grid-template-columns:50% 50%;align-items:center;padding:46px 0 32px}
+.tag,.eyebrow {font-size:14px;font-weight:600;letter-spacing:.1em;display:flex;align-items:center;gap:11px}
+.tag:before,.eyebrow:before {content:"";width:9px;height:9px;border-radius:50%;background:#e95226;flex:none}
+h1 {font-size:clamp(39px,4.18vw,62px);letter-spacing:-.05em;line-height:1.22;margin:24px 0 20px;font-weight:690}
+h1 span {color:#de491e}
+.opening p,.steps p,.create p,.contents p,aside p {font-size:17px;line-height:1.82;color:#454c43;text-wrap:pretty}
+.opening p {max-width:28em;padding-right:1em}
+.opening p:first-of-type {font-size:clamp(17px,1.44vw,21px);font-weight:600;color:var(--ink);margin-bottom:12px}
+.actions {margin-top:31px;justify-content:start;flex-wrap:wrap;gap:20px 27px}
+.solid {background:var(--ink);color:white;display:inline-flex;align-items:center;padding:0 24px;height:50px;border-radius:35px;border:none;font-size:16px;line-height:1;font-weight:550}
+.solid:hover {background:#37473b;color:white}
+.line {font-size:16px;font-weight:550;text-underline-offset:6px}
+.book {display:block;width:100%;height:auto}
+.edition {background:var(--ink);color:#fffdf6}
+.edition .wide {min-height:74px;padding:18px 0}
+.edition a:hover {color:#ffc6a2}
+.edition i {margin-inline:15px;border-left:1px solid #fff6}
+.edition small {color:#dddfce;margin-left:10px}
+main {background:#fcfbf7}
+.jacket {background:var(--oat)}
+.process,.contents,.create {padding-block:94px}
+h2 {font-size:clamp(31px,3.05vw,44px);font-weight:660;letter-spacing:-.04em;line-height:1.36;margin:17px 0}
+.process blockquote {font:600 clamp(20px,2.1vw,29px)/1.78 var(--serif);width:min(100%,900px);margin:26px 0 54px}
+.work,.contents,.create {display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.steps h3 {font-size:21px;font-weight:600;position:relative;line-height:1.55}
+.steps b,.contents b {color:var(--red);font:italic 600 18px/1.5 Georgia,serif;margin-right:18px}
+.steps p {margin:8px 0 29px 39px}
+.finish {border-top:1px solid var(--rule);padding-top:28px;margin-top:18px}
+.finish p {margin-bottom:0}
+.experiment {background:var(--oat);padding:34px 8%;border-radius:4px;align-self:start}
+.experiment h3 {font-size:clamp(21px,1.9vw,26px);line-height:1.48;margin:20px 0 13px}
+.dots {display:grid;grid-template-columns:repeat(17,1fr);gap:clamp(5px,.5vw,10px);margin:23px 0 15px;max-width:420px}
+.dots i,.key span:before {background:var(--ink);border-radius:50%;aspect-ratio:1}
+.dots i:nth-child(n+38),.key span+span:before {background:#bfbbae}
+.key {justify-content:start;font-size:14px;gap:22px}
+.key span {display:flex;align-items:center;gap:7px}
+.key span:before {content:"";width:12px}
+.experiment:has([open]) .dots i:nth-child(n+38):nth-child(-n+58) {background:#df4a1f}
+summary {font-weight:580;line-height:1.6;padding:12px 0}
+details>summary::marker {color:var(--red);font-size:.84em}
+.reveal {margin:12px 0}
+.reveal p {margin:1px 0 13px}
+.experiment small,.create small {display:block;color:var(--dim);line-height:1.65;margin-top:14px}
+.shelf,#create {background:var(--oat)}
+.contents {grid-template-columns:37% 55%}
+.contents .line,.create .line {display:inline-block;margin-top:23px}
+ol {list-style:none;padding:0}
+.contents li {border-bottom:1px solid var(--rule)}
+.contents li:first-child {border-top:1px solid var(--rule)}
+.contents li a {display:flex;align-items:baseline;padding:19px 0;line-height:1.6;font-size:18px}
+.contents li span {margin-left:auto}
+.reading {background:#fcfbf7f5;border-block:1px solid var(--rule);position:sticky;top:0;z-index:2}
+.reading .wide {height:54px;font-size:14px}
+#position {color:var(--dim)}
+.body {max-width:700px;width:88%;margin:auto;padding:84px 0}
+.preface {margin-bottom:90px}
+.body h2 {margin:15px 0 32px;font-size:clamp(29px,2.7vw,38px)}
+.body h3 {font-size:21px;margin-bottom:12px}
+.body p {font:500 19px/1.98 var(--serif);margin-bottom:1.2em;letter-spacing:.015em}
+.body article {border-top:1px solid var(--rule);padding:55px 0 80px}
+article>p:first-of-type {font-weight:650}
+figure {margin:40px 0}
+figure img {width:100%;display:block;height:auto}
+figcaption,.source-index {text-align:center;font-size:14px;color:var(--dim);line-height:1.65;margin-top:12px}
+.source {background:#f2f0e8;font-size:15px;padding:0 20px;margin:25px 0 34px;border-left:2px solid #bfbbae}
+.source>div {padding:5px 0 19px}
+.body :is(.source,.lesson,.practice,.note) p,.body .bridge,.body .source-index {font:400 16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.body :is(.lesson,.practice) p:last-child,.body .source p:last-child {margin-bottom:0}
+.lesson,.note {background:var(--oat);padding:32px 38px;margin:36px auto}
+.lesson strong {color:var(--red)}
+.practice {margin:32px 0;border-bottom:1px solid var(--rule);padding-bottom:24px}
+.practice p {margin:9px 0}
+.practice details[open] {border-left:2px solid var(--rule);padding-left:21px}
+.bridge,.source-index {color:var(--dim)}
+.flip {padding-top:12px}
+.flip a:last-child {font-weight:650}
+.create {gap:9%}
+.create p {margin-bottom:20px}
+#query {color:var(--ink)}
+[role=status] {font-size:14px}
+footer.wide {height:92px;border-top:1px solid var(--rule);font-size:14px}
+@media(max-width:980px) {
+  .work,.create {gap:5%}
+  .actions {gap:16px}
+  .solid {padding-inline:19px}
+  .edition .wide {font-size:14px}
+  .opening p,.steps p,.create p,.contents p,aside p {font-size:16px}
+  .line {font-size:15px}
+}
+@media(max-width:800px) {
+  .opening,.work,.contents,.create {grid-template-columns:100%;gap:32px}
+  .wide,.body {width:88%}
+  .opening {padding-top:44px;padding-bottom:0}
+  .opening p {padding-right:0;max-width:none}
+  h1 {font-size:clamp(33px,8.9vw,54px)}
+  header .wide {height:69px}
+  header nav {gap:12px;font-size:13px}
+  header img {width:99px}
+  .edition .wide {flex-direction:column;align-items:start;gap:12px;line-height:1.6}
+  .book {max-width:490px;margin:auto}
+  .process,.contents,.create,.body {padding-block:54px}
+  .steps p {margin-left:0}
+  .steps p:last-child {margin-bottom:0}
+  .process blockquote,.preface {margin-bottom:40px}
+  .finish {margin-top:35px}
+  .body p {font-size:18px;line-height:1.95}
+  .body article {padding:40px 0 51px}
+  .lesson,.note,.experiment {padding:25px 6%}
+  .contents li a {font-size:16px}
+  .source {padding:0 14px}
+  .edition i {margin-inline:7px}
+  .edition span {font-size:13px}
+  .reading .wide {gap:7px;font-size:13px}
+}
+@media(max-width:370px) {
+  header nav a:first-child,#position {display:none}
+  .actions .solid {padding-inline:14px;font-size:14px}
+  .line {font-size:14px}
+}
+.route-test {border:1px solid var(--rule);padding:25px 6%;margin:0 0 32px}
+.route-test details {border-top:1px solid var(--rule)}
+.route-test small {display:block;line-height:1.7;color:var(--dim);margin-top:14px}
+.body .route-test p {font:400 16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}

@@ -1,35 +1,135 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      name="description"
-      content="行者 · Ink，UX 设计师。聚焦深度思考与 AI 实践：分享如何用 AI 把真实问题做成工具，以及如何借 AI 学习开发与跨领域知识。"
-    />
-    <meta property="og:title" content="行者 Ink · UX 设计师的 AI 实践与深度思考" />
-    <meta property="og:image" content="https://ink110.github.io/ink110/assets/profile-focus.png" />
-    <title>行者 Ink · UX 设计师的 AI 实践与深度思考</title>
-    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="shelf.css?v=5" />
-    <link rel="stylesheet" href="practice.css?v=6" />
-  </head>
-  <body>
-    <header id="top"></header>
-    <main>
-      <div id="ink-ux-lab"></div>
-      <nav class="jump" aria-label="设计资源"></nav>
-      <section class="showroom" id="tools">
-        <div class="titlebar">
-          <h2>AI 实践</h2>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>陈浮 · Ink ｜ UX 设计师的设计作品与 AI 实践</title>
+  <meta name="description" content="我是陈浮，UX 设计师。一起改一张会员页、试一次批量导入、验收一笔咖啡订单，再看看我怎样用 AI 编一本书、收拾桌面。">
+  <meta property="og:title" content="陈浮 · Ink ｜ UX 设计师的五件作品">
+  <meta property="og:image" content="https://ink110.github.io/ink110/assets/profile-focus.png">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/showcase/font.css">
+  <link rel="stylesheet" href="showcase.css">
+  <script src="showcase.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12H20M13 5l7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <a class="skip" href="#design">跳到设计作品</a>
+  <header>
+    <div class="wrap masthead">
+      <h1>
+        <a class="brand" href="#top" aria-label="陈浮 · Ink，UX 设计师">
+          <svg class="wordmark" viewBox="0 0 343 182" fill="currentColor" aria-hidden="true">
+            <path fill="#214bfa" d="M0 0H43V39H0Z"/>
+            <path d="M0 51H43V182H0Z M55 51H96V69C105 55 120 47 140 47C171 47 188 66 188 97V182H145V108C145 90 139 81 124 81C109 81 98 91 98 110V182H55Z M200 0H243V97L285 51H337L286 103L343 182H291L256 131L243 144V182H200Z"/>
+          </svg>
+          <span>陈浮</span><small>UX 设计师</small>
+        </a>
+      </h1>
+      <nav aria-label="作品分类">
+        <a href="#design">设计作品</a>
+        <a href="#tools">AI 实践</a>
+        <a href="https://github.com/ink110">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" id="design" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="sr">设计作品</h2>
+      <article class="lead" id="ink-design-skills">
+        <a class="poster" href="https://ink110.github.io/ink-design-skills/demo/">
+          <img src="assets/showcase/design-skills.webp" width="1600" height="686" fetchpriority="high" alt="Ink Design Skills · 一张设计稿，两种改法。观看 1 分钟演示">
+        </a>
+        <div class="caption">
+          <div class="credit"><span class="ts-title">Ink Design Skills</span><a href="https://github.com/ink110/ink-design-skills" aria-label="Ink Design Skills 源码">源码 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <h3>免费试用 7 天，<br>第 8 天扣多少钱？</h3>
+          <p>让 AI 在截图上标出体验问题，再对比两版改稿。拿会员页试试，A 版把费用写在按钮旁，B 版用时间线区分今天实付与首次扣款。</p>
+          <div class="links">
+            <a class="primary" href="https://ink110.github.io/ink-design-skills/#study-2">对比两版改稿 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <span>内置示例无需密钥</span>
+          </div>
+          <p class="terms"><a href="https://ink110.github.io/ink-design-skills/#new">评自己的稿</a>请先脱敏并自备 API Key。提交后材料会发给所选模型服务，调用可能计费。</p>
         </div>
-        <div id="gallery"></div>
-      </section>
-      <noscript><a href="https://github.com/ink110">我在 GitHub 的设计实验和开源工具</a></noscript>
-    </main>
-    <footer>
-      <a href="https://github.com/ink110/ink110">查看本站源码 ↗</a><a href="#top">回到顶部 ↑</a>
-    </footer>
-    <script type="module" src="shelf.js?v=7"></script>
-  </body>
+      </article>
+
+      <div class="pair cases">
+        <article id="ink-ux-lab">
+          <a class="poster" href="https://ink110.github.io/ink-ux-lab/?lang=zh#lab/import">
+            <img src="assets/showcase/ink-ux-lab.png" width="2400" height="1092" alt="Ink UX Lab · 打开批量导入实验">
+          </a>
+          <div class="caption">
+            <div class="credit"><span class="ts-title">Ink UX Lab</span><a href="https://github.com/ink110/ink-ux-lab" aria-label="Ink UX Lab 源码">源码 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            <h3>1,000 条错了 17 条，能先发 983 条吗？</h3>
+            <p>单独更新商品资料，983 条可以生效。换成整批统一调价，生效的却是 0 条。切换场景，看看差别出在哪。</p>
+            <div class="links">
+              <a href="https://ink110.github.io/ink-ux-lab/?lang=zh#lab/import">模拟批量导入 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a href="https://ink110.github.io/ink-ux-lab/?lang=zh#lab/selection/1/1">再试跨页全选</a>
+            </div>
+          </div>
+        </article>
+        <article id="behind-the-ui">
+          <a class="poster" href="https://ink110.github.io/behind-the-ui/#demo/start">
+            <img src="assets/showcase/behind-the-ui.png" width="1280" height="640" alt="界面背后 · AI 说做好了，你怎么验收？试一笔模拟咖啡订单">
+          </a>
+          <div class="caption">
+            <div class="credit"><span>界面背后</span><a href="https://github.com/ink110/behind-the-ui" aria-label="界面背后源码">源码 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            <h3>付了 24 元，咖啡店却没收到单。</h3>
+            <p>让顾客重新付款，还是先查原单？在模拟柜台各试一次，核对扣款和小票，再带走一份可编辑的验收清单。</p>
+            <div class="links">
+              <a href="https://ink110.github.io/behind-the-ui/#demo/start">试一单咖啡 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a href="https://ink110.github.io/behind-the-ui/#project/5/result">直接看验收清单</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tools" aria-labelledby="ai-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="ai-heading">AI 实践</h2>
+          <p>资料越攒越多，怎么读得进去、找得回来？</p>
+        </div>
+        <div class="pair practice">
+          <article id="tome">
+            <a class="poster" href="try/tome/">
+              <img src="assets/focus-tome.png" width="1120" height="960" loading="lazy" alt="Tome · 试读《当 AI 比我快》，看一个问题怎样变成一本书">
+            </a>
+            <div class="caption">
+              <div class="credit"><span class="ts-title">Tome</span><a href="https://github.com/ink110/tome" aria-label="Tome 源码">源码 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+              <h3>AI 一次给我十版，我看不过来。<br>不懂的领域，又怎么知道它做对了？</h3>
+              <p>我带着这个困惑，用 Tome 把零散的文章和笔记编成《当 AI 比我快》。看看成书过程，再沿着章节翻回原话和出处。</p>
+              <div class="links">
+                <a href="try/tome/">在线试读《当 AI 比我快》 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article id="neat-freak">
+            <a class="poster" href="try/neat-freak/">
+              <img src="assets/focus-neat-freak.png" width="1120" height="960" loading="lazy" alt="Neat Freak · 试着收起 24 张截图，找出占空间的缓存">
+            </a>
+            <div class="caption">
+              <div class="credit"><span class="ts-title">Neat Freak</span><a href="https://github.com/ink110/neat-freak" aria-label="Neat Freak 源码">源码 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+              <h3>桌面堆了 32 项，哪些该归档？<br>哪些真能腾出空间？</h3>
+              <p>把 24 张截图收进文稿，桌面就剩 8 项。再找出 <span class="amount">4.20 GiB</span> 的预览缓存，核对用途后决定是否清理。模拟体验不会读取你的文件。</p>
+              <div class="links">
+                <a href="try/neat-freak/">整理模拟桌面 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a href="try/neat-freak/video/">观看演示</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>陈浮 · Ink　UX 设计师</span>
+    <a href="https://github.com/ink110/ink110/issues">交流与反馈</a>
+    <a href="#top">回到顶部 <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
 </html>

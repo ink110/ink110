@@ -42,7 +42,7 @@ export function mast(isCover = false) {
   return (
     '<a class="logo" href="#top">' +
     mark +
-    '<b>行者</b><span>UX 设计师</span></a>' +
+    '<b>陈浮</b><span>UX 设计师</span></a>' +
     (isCover
       ? '<span class="folio">交互设计　/　创作工具</span>'
       : '<nav><a href="#ink-ux-lab">设计实验</a><a href="#tools">AI 实践</a><a href="' +
@@ -184,7 +184,7 @@ export function artwork(project) {
   return `<div class="art ${project.id}-art">
     <div class="signature">${logo}<span class="visit">${ico('out')}</span></div>
     <h3>${project.line}</h3>
-    <div class="object"><img src="assets/practice/${book ? 'book.png' : 'folder.webp'}" alt="${book ? '《改版之前》样书和四章目录' : '蓝色文件夹收起海岛短片的灯塔照片'}"></div>
+    <div class="object"><img src="assets/practice/${book ? 'book.png' : 'folder.webp'}" alt="${book ? '《当 AI 比我快》样书和五章目录' : '蓝色文件夹收起海岛短片的灯塔照片'}"></div>
   </div>`
 }
 

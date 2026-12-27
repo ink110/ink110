@@ -2,229 +2,152 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" href="../../assets/practice/tome-mark.svg?v=ink" type="image/svg+xml">
-  <title>改版之前 · Tome 样书试读</title>
-  <meta name="description" content="从林舟的三次分享，读到四个产品设计问题。比较两个合并方案的不同结果，逐段回查原话。人物与案例均为虚构。">
-  <style>
-    :root {
-      --paper:#f8f6ef; --ink:#18221f; --dim:#59615b; --line:#cfcec3; --red:#b73916;
-      --serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
-      background:var(--paper); color:var(--ink);
-      font:16px/1.62 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
-      -webkit-font-smoothing:antialiased;
-    }
-    * { box-sizing:border-box }
-    body { margin:0 auto; width:min(1060px,90%) }
-    a { color:inherit; text-decoration:none }
-    a:hover,summary:hover { text-decoration:underline; text-underline-offset:.25em }
-    :focus-visible { outline:2px solid var(--red); outline-offset:5px }
-    header,footer,header div { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap }
-    header { padding:22px 0; border-bottom:1px solid var(--ink); font-size:14px }
-    .brand img { display:block; width:134px; height:auto }
-    .chapter,summary,nav a[aria-current] { color:var(--red) }
-    header .download { font-weight:600 }
-    main { display:grid; grid-template-columns:218px minmax(0,686px); justify-content:space-between; align-items:start; gap:48px; padding:clamp(44px,5vw,70px) 0 60px }
-    aside { position:sticky; top:40px }
-    .title { font:bold 31px/1.3 var(--serif); letter-spacing:.04em }
-    aside p { font-size:14px; color:var(--dim); margin:12px 0 0 }
-    .motif { width:166px; margin:0 0 24px; display:block }
-    nav { margin:30px 0 20px }
-    nav a { display:flex; align-items:center; padding:12px 0; border-top:1px solid var(--line); font-weight:500 }
-    nav a:last-child { border-bottom:1px solid var(--line) }
-    nav a span { width:42px; font:italic 17px/1.45 Georgia,serif }
-    nav a[aria-current] { font-weight:650 }
-    nav a[aria-current]::after { content:'●'; font-size:10px; margin-left:auto }
-    .note { font-size:12px }
-    article { min-width:0; scroll-margin-top:450px }
-    .chapter { font-size:14px; font-weight:600; letter-spacing:.08em }
-    h1,h2 { font-family:var(--serif); text-wrap:balance }
-    h1 { font-size:clamp(32px,3vw,41px); line-height:1.42; margin:14px 0 36px; letter-spacing:-.035em; outline:none!important }
-    h2 { font-size:23px; line-height:1.52; margin:0 0 10px }
-    article p,blockquote { font:18px/1.94 var(--serif); letter-spacing:.018em; margin:8px 0 0 }
-    section+section { margin-top:35px }
-    blockquote { border-left:2px solid var(--red); margin:17px 0 0 1px; padding-left:20px; font-weight:600 }
-    cite { display:block; margin-top:4px; font:13px/1.6 system-ui,sans-serif; letter-spacing:0; color:var(--dim) }
-    .insight { border-top:1px solid var(--line); padding-top:26px }
-    .insight h2 { color:var(--red); font:600 14px/1.6 system-ui,sans-serif; letter-spacing:.1em }
-    .practice { padding:24px 28px; background:#eeece2; border-radius:3px }
-    details { margin-top:15px }
-    summary { cursor:pointer; font-size:15px; font-weight:600; width:fit-content }
-    details p { margin-top:14px }
-    footer { margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-size:14px }
-    footer a:last-child { font-weight:600 }
-    @media(max-width:930px) {
-      main { grid-template-columns:1fr; gap:30px; max-width:680px; margin:auto }
-      aside { position:static }
-      .motif { display:none }
-      nav { display:flex; flex-wrap:wrap; gap:2px 20px; margin:12px 0; border-block:1px solid var(--line) }
-      nav a,nav a:last-child { border:0; font-size:14px }
-      nav a span { width:24px }
-      nav a[aria-current]::after { display:none }
-      header,header div { gap:12px }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>当 AI 比我快 · 看 Tome 怎样把一个问题编成一本书</title>
+  <meta name="description" content="AI 一次给我十个方案，我看不过来。到了陌生领域，我怎么知道它做对了？从 67 篇收藏的一次复盘到两项研究，试读五章，带走一张能用的交接单。">
+  <meta property="og:image" content="https://raw.githubusercontent.com/ink110/tome/main/.github/topic.png">
+  <link rel="icon" href="../../assets/practice/tome-mark.svg">
+  <link rel="stylesheet" href="reader.css">
+  <script src="reader.js" defer></script>
 </head>
-<body>
-  <header>
-    <div><a class="brand" href="https://github.com/ink110/tome" aria-label="Tome 项目"><img src="../../assets/practice/tome.svg?v=ink" alt="Tome" width="386" height="128"></a></div>
+<body id="top">
+<a class="skip" href="#ch1">跳到正文</a>
+<header><div class="wide">
+  <a href="https://github.com/ink110/tome" aria-label="Tome 项目主页"><img src="../../assets/practice/tome.svg" alt="Tome"></a>
+  <nav><a href="../../#tome">返回作品</a><a href="#create">用我的问题做书 ↗</a></nav>
+</div></header>
+<main>
+<div class="jacket">
+  <section class="wide opening">
     <div>
-      <a href="../../#tome">返回作品</a>
-      <a class="download" href="https://raw.githubusercontent.com/ink110/tome/main/examples/mini-demo/study/sample.epub">下载 EPUB ↓</a>
+      <span class="tag">Tome 公开样书　/　陈浮</span>
+      <h1>AI 一次给我十版，<br>我该先看哪一版<span>？</span></h1>
+      <p>到了我不懂的领域，又怎么知道它做对了？</p>
+      <p>我把问题交给 Tome。它把散落的文章和笔记编成了《当 AI 比我快》。读完五章，你可以带走一张下次直接发给 AI 的交接单。</p>
+      <div class="actions"><a class="solid" href="#ch1">开始读第一章　↓</a><a class="line" href="#process">看这本书怎么做的</a></div>
     </div>
-  </header>
-  <main>
-    <aside>
-      <svg class="motif" viewBox="0 0 200 72" fill="none" aria-hidden="true">
-        <g stroke="#192622" stroke-width="3"><path d="M8 6H40C67 6 64 36 90 36M8 36H91M8 66H40C67 66 64 36 90 36"/><path stroke="#b73916" d="M110 36C136 36 133 6 160 6H192M110 36C136 36 133 66 160 66H192"/></g>
-        <g fill="#192622"><circle cx="8" cy="6" r="6"/><circle cx="8" cy="36" r="6"/><circle cx="8" cy="66" r="6"/></g>
-        <g fill="#b73916"><path d="M186 0h12v12h-12zM186 60h12v12h-12z"/></g>
-        <circle cx="100" cy="36" r="16" stroke="#192622" stroke-width="3" fill="#f8f6ef"/>
-        <text x="100" y="44" text-anchor="middle" fill="#192622" font-family="Georgia,serif" font-size="24" font-weight="bold">?</text>
-      </svg>
-      <div class="title">改版之前</div>
-      <p>林舟的三次分享 · 学习版试读</p>
-      <nav aria-label="选择章节">
-        <a href="#ch1"><span>01</span>看清任务</a>
-        <a href="#ch2"><span>02</span>比较方案</a>
-        <a href="#ch3"><span>03</span>分配操作</a>
-        <a href="#ch4"><span>04</span>复盘验证</a>
-      </nav>
-      <p class="note">人物与案例均为虚构。<br>点击引文下的时间，回看原稿。</p>
+    <a href="#contents" aria-label="查看本书五章目录"><img class="book" src="../../assets/practice/book.png" width="1240" height="1020" alt="《当 AI 比我快》书封与五章目录"></a>
+  </section>
+</div>
+<div class="edition"><div class="wide"><span>《当 AI 比我快》<i></i>完整五章 · 含原文摘录、图解与练习</span><a href="book.epub" download="当AI比我快.epub">下载 EPUB　↓ <small>可自行导入微信读书</small></a></div></div>
+
+<section id="process" class="wide process">
+  <div class="eyebrow">从一个问题到一本书</div>
+  <h2>我把困惑写成了这样一段话</h2>
+  <blockquote>“我想让 AI 多做一点，又担心自己少看一眼就漏掉关键错误。先翻我的收藏，再找找有没有人用了 AI 反而更慢。帮我编一本下次做项目能用的书。”</blockquote>
+  <div class="work">
+    <div class="steps">
+      <h3><b>01</b> 从收藏里找一次失误</h3>
+      <p>用标题关键词筛 67 篇收藏。选出的 37 篇逐一对照，全都符合原分类。这就能放心了吗？</p>
+      <h3><b>02</b> 把相反的研究放在一起</h3>
+      <p>客服每小时解决的问题多了 15%，一组开发者完成任务却多用了 19% 的时间。先看谁在做什么，再决定能否借用这两个数。</p>
+      <h3><b>03</b> 合并重复报道，保留原话</h3>
+      <p>一篇论文和研究团队的文章都提到同一批 16 人、246 项任务。两个出处都能打开，证据只算一次。<a href="#ch3">对照第三章的原文 ↗</a></p>
+    </div>
+    <aside class="experiment">
+      <div class="eyebrow">第二章　/　亲手核对</div>
+      <h3>还有 30 篇没选上。<br>里面有几篇是相关的？</h3>
+      <div class="chart"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="key"><span>37 篇入选</span><span>30 篇落选</span></div>
+      <details class="reveal"><summary>揭晓落选组的结果</summary><p><strong>还有 21 篇。</strong>原来被归为 AI 主题的 58 篇，按标题只找回了 37 篇。即使把入选稿再读一遍，你也看不见这些遗漏。</p><a href="#ch2">读完整复盘 →</a></details>
+      <small>每点代表一篇，仅展示汇总。揭晓后橙色表示漏选。这次比较的是标题规则与原分类，无法据此评价模型准确率。</small>
     </aside>
-    <article id="ch1" aria-labelledby="title1">
-      <div class="chapter">第 01 章　/　看清任务</div>
-      <h1 id="title1" tabindex="-1">用户要一个按钮，先看什么？</h1>
-      <section>
-        <h2>导出按钮背后的三个系统</h2>
-        <p>后台用户想加一个导出按钮。团队顺着她一天的工作往前看，发现导出只是最后一步。此前，她每天都要在三个系统之间来回复制数据。即使按钮瞬间响应，前面的麻烦依然在。</p>
-        <blockquote>导出只是这个动作里最扎眼的一环，但不是最花时间的一环。
-          <cite><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#src-s01-l76" target="_blank" rel="noopener">林舟　·　第 1 讲　01:02　核对原文 ↗</a></cite>
-        </blockquote>
-      </section>
-      <section>
-        <h2>手指点不中的按钮</h2>
-        <p>同一讲里还有个更小的问题。用户嫌按钮太小，手指点不中。这时眼前的操作已经暴露了障碍。</p>
-        <blockquote>有人说按钮太小点不到，那就是尺寸问题，直接改。
-          <cite><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#src-s01-l86" target="_blank" rel="noopener">林舟　·　第 1 讲　02:45　核对原文 ↗</a></cite>
-        </blockquote>
-      </section>
-      <section class="insight">
-        <h2>编辑归纳</h2>
-        <p>先请对方演示最近一次操作，看到最后交出去的东西。再看他提的改动能消除哪一步困难。</p>
-        <p>障碍能直接复现时，可以先修。若只听到了对方指定的功能，先找他现在怎么凑合。</p>
-      </section>
-      <section class="practice">
-        <h2>换个情境，试一题</h2>
-        <p>餐厅领班希望厨房再装一台打印机。观察到的情形是订单已经打出来了，厨师却分不清哪些菜属于同一桌。你先试什么？</p>
-        <details><summary>查看参考判断</summary><p>先让同桌菜品更容易辨认，例如突出桌号，再看配错桌的次数。现在的证据指向辨认环节。</p></details>
-      </section>
-      <footer><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#ch1">在 GitHub 读完整章节 ↗</a><a href="#ch2">下一章　比较方案 →</a></footer>
-    </article>
-    <article id="ch2" aria-labelledby="title2">
-      <div class="chapter">第 02 章　/　比较方案</div>
-      <h1 id="title2" tabindex="-1">什么时候合并，什么时候只给入口？</h1>
-      <section>
-        <h2>三份数据，合成一张报表</h2>
-        <p>回到那张报表。三份数据少了哪一份都交不了差。团队把字段对应起来，用户在一个页面就能完成合表。省掉的是几次跨系统搬运。</p>
-        <blockquote>他真正的问题可能是，他每天要在三个系统之间来回复制数据。
-          <cite><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#src-s01-l74" target="_blank" rel="noopener">林舟　·　第 1 讲　00:35　核对原文 ↗</a></cite>
-        </blockquote>
-      </section>
-      <section>
-        <h2>五个页面，合成一个工作台</h2>
-        <p>另一支团队把五个页面里的功能放到同一个工作台。上线两周，活跃度掉了三成。用户的确想少跑几个地方，但他们更需要快速抵达下一件事。团队给每项任务加了直达入口。</p>
-        <blockquote>用户每次只做一件事，但需要快速切换。
-          <cite><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#src-s03-l77" target="_blank" rel="noopener">林舟　·　第 3 讲　01:30　核对原文 ↗</a></cite>
-        </blockquote>
-      </section>
-      <section class="insight">
-        <h2>编辑归纳</h2>
-        <p>先看一次任务的终点。材料缺一不可，就考虑合并处理。各件事都能独立完成，就先缩短切换路径。</p>
-        <p>同一个人也可能有两种工作方式。值班员逐条处理告警，交班时却要汇总整班数据。要分别看这两次操作。</p>
-      </section>
-      <section class="practice">
-        <h2>换个情境，试一题</h2>
-        <p>博物馆访客常常找不到取票、寄存和借讲解器的窗口。多数人只办一项，办完就能进馆。有人提议让所有人一次填完三项资料。你怎么选？</p>
-        <details><summary>查看参考判断</summary><p>先在入口给出三个直达指引。多数人只办一件事，强迫填三项会增加办理步骤。可以观察走错窗口的次数。</p></details>
-      </section>
-      <footer><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#ch2">在 GitHub 读完整章节 ↗</a><a href="#ch3">下一章　分配操作 →</a></footer>
-    </article>
-    <article id="ch3" aria-labelledby="title3">
-      <div class="chapter">第 03 章　/　分配操作</div>
-      <h1 id="title3" tabindex="-1">交给系统以后，用户还能改吗？</h1>
-      <section>
-        <h2>给新同事推荐审批人</h2>
-        <p>填写审批单时，新同事要从组织架构里找出审批人。系统可以先按组织关系给出一个人选，用户核对后再提交。这里值得保留的是最后一次确认。</p>
-        <blockquote>另一种做法是自动推一个默认审批人，用户确认或修改。
-          <cite><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#src-s02-l75" target="_blank" rel="noopener">林舟　·　第 2 讲　00:52　核对原文 ↗</a></cite>
-        </blockquote>
-      </section>
-      <section>
-        <h2>默认只看最近七天</h2>
-        <p>另一处筛选器原先默认显示全部记录，几千条数据挤进眼前。改成最近七天，用户对页面的评价变了。默认值也会影响用户以为自己看到了什么。</p>
-        <blockquote>默认值就是产品观点。
-          <cite><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#src-s02-l79" target="_blank" rel="noopener">林舟　·　第 2 讲　01:34　核对原文 ↗</a></cite>
-        </blockquote>
-      </section>
-      <section class="insight">
-        <h2>编辑归纳</h2>
-        <p>让系统先做有把握的推断，把推断结果摆在眼前，并给人一条改回去的路。</p>
-        <p>如果默认筛选会藏起仍需处理的旧任务，就要显示筛选范围，并提供查看全部的入口。涉及重大后果的决定应保留明确确认。</p>
-      </section>
-      <section class="practice">
-        <h2>换个情境，试一题</h2>
-        <p>校刊编辑每周把样稿交给同一位校对员。系统能读取上周的分工。你会让它预填人选吗？</p>
-        <details><summary>查看参考判断</summary><p>可以预填并显示人选，允许修改，提交前让编辑确认。上周的分工只是一条有用线索。</p></details>
-      </section>
-      <footer><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#ch3">在 GitHub 读完整章节 ↗</a><a href="#ch4">下一章　复盘验证 →</a></footer>
-    </article>
-    <article id="ch4" aria-labelledby="title4">
-      <div class="chapter">第 04 章　/　复盘验证</div>
-      <h1 id="title4" tabindex="-1">上线之后，什么证据能让你改主意？</h1>
-      <section>
-        <h2>改版一个月后，活跃度回升</h2>
-        <p>工作台改版后，团队把「用户想集中操作」拆开来核对。用户想从同一处出发，团队却把它理解成同时看到五项任务。增加直达入口一个月后，活跃度回到了改版前。</p>
-        <blockquote>我们假设用户希望集中。但没人说他们希望同时处理这五件事。
-          <cite><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#src-s03-l75" target="_blank" rel="noopener">林舟　·　第 3 讲　01:10　核对原文 ↗</a></cite>
-        </blockquote>
-      </section>
-      <section>
-        <h2>把复盘变成下次能做的事</h2>
-        <p>复盘会上，有人说沟通不够。团队最后决定，在下次改版前，实际走一遍用户做事的路径。下一次评审就能检查这件事做没做。</p>
-        <blockquote>改版前做一次任务路径走查。
-          <cite><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#src-s03-l85" target="_blank" rel="noopener">林舟　·　第 3 讲　02:52　核对原文 ↗</a></cite>
-        </blockquote>
-      </section>
-      <section class="insight">
-        <h2>编辑归纳</h2>
-        <p>把复盘写成一个可以验证的动作。记下原先预期、实际行为，以及下一次准备改变的那一步。</p>
-        <p>指标回升只能说明先后发生的变化。还要观察真实任务是否更顺，并检查同期其他变化，才能判断这项修改起了多大作用。</p>
-      </section>
-      <section class="practice">
-        <h2>换个情境，试一题</h2>
-        <p>图书馆把自助借书入口移到首页。借阅量上升了，同一周学校也布置了阅读作业。你怎样向团队解释这次变化？</p>
-        <details><summary>查看参考判断</summary><p>借阅量与入口改动同时增长，阅读作业也能解释增长。可以先看找入口的用时和借阅完成率，再比较作业影响相近的读者。</p></details>
-      </section>
-      <footer><a href="https://github.com/ink110/tome/blob/main/examples/mini-demo/study/read.md#ch4">在 GitHub 读完整章节 ↗</a><a href="#ch1">回到第一章 ↑</a></footer>
-    </article>
-  </main>
-  <script>
-    const chapters = [...document.querySelectorAll('article')];
-    function showChapter(event) {
-      const id = chapters.some(el => '#' + el.id === location.hash) ? location.hash.slice(1) : 'ch2';
-      for (const chapter of chapters) chapter.hidden = chapter.id !== id;
-      for (const link of document.querySelectorAll('nav a')) {
-        if (link.hash === '#' + id) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      }
-      const title = document.getElementById(id).querySelector('h1');
-      document.title = title.textContent + ' · 改版之前 · Tome';
-      if (event) title.focus({preventScroll:true});
-      window.scrollTo(0, 0);
-    }
-    showChapter();
-    window.addEventListener('hashchange', showChapter);
-  </script>
+  </div>
+  <div class="steps finish"><h3><b>04</b> 按你要做的决定编排五章</h3><p>先选哪版，接着查漏、比证据，再自己点开成品验收。最后，把学到的方法写进下一次任务单。</p></div>
+</section>
+
+<div class="shelf" id="contents">
+  <section class="wide contents">
+    <div><div class="eyebrow">阅读地图　/　五章</div><h2>当 AI 比我快</h2>
+    <p>从头读，或直接翻到眼下最难的一步。</p>
+    <a class="line" href="#handoff">直接拿交接单 ↓</a></div>
+    <ol><li><a href="#ch1"><b>01</b>AI 给了十个版本，我先看哪一个？<span>↘</span></a></li>
+<li><a href="#ch2"><b>02</b>选中的 37 篇都对，还要翻落选的吗？<span>↘</span></a></li>
+<li><a href="#ch3"><b>03</b>一边说效率提高，一边说更费时，该信谁？<span>↘</span></a></li>
+<li><a href="#ch4"><b>04</b>我不懂代码，怎么知道电子书交对了？<span>↘</span></a></li>
+<li><a href="#ch5"><b>05</b>下次开工，怎样让 AI 少交八版？<span>↘</span></a></li></ol>
+  </section>
+</div>
+<div class="paper">
+  <nav class="reading" aria-label="阅读工具"><div class="wide"><a href="#contents">☰　目录</a><span id="position">当 AI 比我快</span><a href="book.epub" download="当AI比我快.epub">下载 EPUB ↓</a></div></nav>
+  <div class="body">
+    <div class="preface"><h2>读之前</h2><p>AI 一次能给我十个方案，我根本看不过来。到了不熟悉的领域，我又怎么知道它做对了？</p><p>这本书从我的一次困惑开始。复查一批筛过的资料时，我才意识到，哪怕把交上来的每一篇都看完，仍有一类错永远看不见。</p><p>下面请你做一回主编。假设你要和 AI 一起交付一本短书，帮同事决定下周先把哪件事交给 AI。从挑标题、查资料到点开成品，试着在五处停下来，想一想哪些事还得你来判断。</p><p>同事、交稿期限和十版封面是练习情境。收藏分组来自一次实际复核，工具效果来自两项公开研究，第四章的跳转测试可以用本书复做。</p></div>
+    <article id="ch1" data-label="01　先选问题"><div class="eyebrow">01　/　先选问题</div><h2>AI 给了十个版本，我先看哪一个？</h2>
+<p>周五下班前，你要把一本短书发给刚带团队的同事。午饭还没吃完，AI 已经排出了十版封面。群里有人投第三版，有人喜欢第九版。你想起同事只问过一句话，“下周我该先让 AI 帮忙做哪件事？”</p>
+<p>把十张封面的颜色和字体都去掉，只读标题。假设第一张写“用 AI，每个人都能快 15%”，第二张写“哪些工作值得先交给 AI？”</p><p>第一张更像一句能立刻转发的消息。但要让它成立，你得证明“每个人”，还得解释“快”的单位。第二张的负担不同。读者要拿到能挑任务的办法，还得看见一次不合适的情况。</p><p>这两句值得一起看。至于另外八个版本，如果只是把“更快”换成“更高效”，先把它们折起来。你今天要决定这本书对读者许什么诺。</p>
+<details class="source"><summary>整理稿　任务单 · 给第一次带团队的设计师</summary><div><p>编辑情境 · 为这本书设计的练习。十个备选标题和周五交稿的约定用于教学，未做读者实验。</p><p>周五要交给同事一本短书。他刚带团队，想决定下周先把哪类工作交给 AI。读完后，他得能挑一件事试，知道该记什么，也知道什么时候停。</p><p>最怕的误会是把一个团队的平均改善幅度，写成每个人都能得到的收益。不能为了让封面更醒目而省略研究范围。</p><p>先交两种会影响决策的写法。保留其他稿件，等关键问题决定后再排版。</p></div></details>
+<p>为什么偏偏是 15%？一篇真实的客服研究确实报告了这个数。研究者数的是一小时能解决多少个问题。“每个人都快了”把平均值、对象和单位一起改掉了。这个改动比换十次字重都重要。</p>
+<details class="source"><summary>摘录　客服现场 · Generative AI at Work</summary><div><p>Erik Brynjolfsson、Danielle Li、Lindsey Raymond · The Quarterly Journal of Economics · 2025 年第 140 卷第 2 期。下句节选自摘要。</p><p>Access to AI assistance increases worker productivity, as measured by issues resolved per hour, by 15% on average, with substantial heterogeneity across workers.</p><p>译意 · 在这次研究的客服工作中，使用辅助工具后每小时解决问题的数量平均增加 15%，不同员工的变化有明显差异。</p><p>范围 · 研究利用工具分批上线，观察 5,172 名客服人员。这里的分母是工作小时，不能改写成每个人都能少上 15% 的班。</p><a href="https://academic.oup.com/qje/article/140/2/889/7990658" target="_blank" rel="noopener noreferrer">打开原文 ↗</a></div></details>
+<div class="lesson"><h3>下次怎么做</h3><p>让 AI 先合并相同主张，再交出会让你做不同决定的两个版本。每版附上成立条件和一条可能推翻它的证据。</p><p>把“再给我十版”改成“如果选这一版，我会对谁多承诺什么？哪句话最可能被事实推翻？”</p><p><strong>什么时候要例外？</strong>两版只是试点。涉及不同人群、无障碍需求或不可逆操作的独特风险，即使只出现一次也单列。</p></div>
+<div class="practice"><h3>换个场景试试</h3><p>AI 写了八条活动通知，时间、地点、费用相同，只是语气不同。要让主管逐条选吗？</p><details><summary>看一种做法</summary><p>先让主管定信息和语气。拿一条最合适的样稿核对细节，保留其余版本备用。</p><strong>如果条件变了呢？</strong><p>其中一条把“报名后候补”改成了“报名即有名额”。</p><details><summary>看看怎么调整</summary><p>把这条单独拎出来查名额规则。它改变了参加者能否出发的判断，不能当成措辞润色。</p></details></details></div>
+<p class="bridge">合并版本以后，最容易掉出视野的恰恰是被收起来的那一组。下一章从一份真清单里把它找回来。</p>
+<div class="flip"><a href="#contents">回目录</a><a href="#ch2">下一章　查漏项　→</a></div></article>
+<article id="ch2" data-label="02　查漏项"><div class="eyebrow">02　/　查漏项</div><h2>选中的 37 篇都对，还要翻落选的吗？</h2>
+<p>为了找出 AI 在什么情况下会耽误工作，你让助手从收藏里挑资料。第一份清单很漂亮。37 篇逐一核过，都和 AI 有关。你还留着 30 篇落选稿。现在只有五分钟，先点哪一边？</p>
+<p>这一次有一份可以对照的旧分类。67 个标题里，原来有 58 篇被归进 AI 主类。我们另外试了一条很容易复查的规则，只要标题中出现 AI、Agent、GPT、大模型、智能体、Claude 或 Skill，就留下。</p><p>先看入选区，37 篇全在原来的主类里。再看落选区，剩下的 30 篇中，有 21 篇也在那个主类里。你再把入选区读一遍，依然看不见这 21 篇。</p>
+<figure><img src="screen.png" alt="67 个标题的去向。每个点代表一条，橙色是被规则漏掉的主类材料。"><figcaption>67 个标题的去向。每个点代表一条，橙色是被规则漏掉的主类材料。</figcaption></figure>
+<details class="source"><summary>实测记录　复算记录 · 67 个标题如何分成两组</summary><div><p>把一次已有的收藏分组当作对照。每个项目只看标题，忽略大小写，含 AI、Agent、GPT、大模型、智能体、Claude、Skill 中任何一项就选入。编号去重后共有 67 条。对照中，58 条归入 AI 主类，其余 9 条属于其他或相邻主题。</p><p>选入 37 条，其中主类 37 条，其他 0 条。落选 30 条，其中主类 21 条，其他 9 条。37 加 21 等于 58。</p><p>入选中主类占 37 / 37。原有主类中找回 37 / 58，约为 64%。前一项很高，后一项仍然可能很低。标题没有关键词的文章可能恰好谈现场判断。</p><p>这是一批个人收藏的规则复算。原分组也是人的判断，不能当作行业标准。公开版只提供汇总与计算方法，不公开私人标题清单，不能据此逐条重做原始分类。</p></div></details>
+<p>把问题换一个方向。问“交上来的有多少符合原分类”，答案是 37 除以 37。问“原来想找的拿回多少”，答案变成 37 除以 58，约 64%。这次只跑了标题规则。用它给任何 AI 模型打分，都会超出这份记录能说明的范围。</p><p>就拿这本书来说。假如一篇标题叫《为什么我关掉了自动推送》，它完全可能讲的是使用 AI 的代价。这个标题是举例。原始标题不公开，数字来自逐项核对。</p>
+<div class="lesson"><h3>下次怎么做</h3><p>凡是请助手替你筛选，交付时都留一扇能回到落选项的门。先去找最可能让你改变主意的反例。</p><p>先提出一个明确的排除条件，再要求助手列出按它排掉的条目。打开一条标题最不像、正文却可能有关的记录。</p><p><strong>什么时候要例外？</strong>如果 30 篇里只有一篇关键反例，等概率、不放回地抽三篇，找到它的机会只有 3/30。不能漏的内容，要逐条核对。</p></div>
+<div class="practice"><h3>换个场景试试</h3><p>一份会议摘要列出的行动项都能在录音里找到。如何查它有没有漏掉承诺？</p><details><summary>看一种做法</summary><p>从录音里一段明确分派任务的讨论出发，反向去清单里找对应负责人和日期。</p><strong>如果条件变了呢？</strong><p>这次记录将用于核对全部对外交付项，漏一项就可能违约。</p><details><summary>看看怎么调整</summary><p>完整检查每条承诺。把录音时间、责任人、交付日逐项对回清单，请当事人确认有歧义的地方。</p></details></details></div>
+<p class="bridge">找到了反例，下一步还要分辨，几篇文章是在独立作证，还是都在讲同一个实验。</p>
+<div class="flip"><a href="#contents">回目录</a><a href="#ch3">下一章　比较证据　→</a></div></article>
+<article id="ch3" data-label="03　比较证据"><div class="eyebrow">03　/　比较证据</div><h2>一边说效率提高，一边说更费时，该信谁？</h2>
+<p>你翻到一篇研究，数字很适合放在封面上。再翻一页，另一组人用了 AI 却花了更长时间。同事问，“那我究竟该不该把下周的计划排得更满？”先别替他加任务。</p>
+<p>先把一小时钉住。Brynjolfsson、Li 和 Raymond 观察了 5,172 名客服人员所在团队分批使用辅助工具的过程。平均每小时解决的问题数增加 15%，不同人的增益并不相同。</p><p>你可以把它想成一家店原本每小时解决 20 个问题，后来解决 23 个。这两个整数只是帮助读懂比例。它们没有告诉你，同事下周做十张设计稿能省几分钟。</p>
+<details class="source"><summary>摘录　客服现场 · Generative AI at Work</summary><div><p>Erik Brynjolfsson、Danielle Li、Lindsey Raymond · The Quarterly Journal of Economics · 2025 年第 140 卷第 2 期。下句节选自摘要。</p><p>Access to AI assistance increases worker productivity, as measured by issues resolved per hour, by 15% on average, with substantial heterogeneity across workers.</p><p>译意 · 在这次研究的客服工作中，使用辅助工具后每小时解决问题的数量平均增加 15%，不同员工的变化有明显差异。</p><p>范围 · 研究利用工具分批上线，观察 5,172 名客服人员。这里的分母是工作小时，不能改写成每个人都能少上 15% 的班。</p><a href="https://academic.oup.com/qje/article/140/2/889/7990658" target="_blank" rel="noopener noreferrer">打开原文 ↗</a></div></details>
+<p>另一组研究把一个任务钉住，改看做完要多久。2025 年初，16 位有经验的开发者，在他们熟悉的开源项目里处理 246 项任务。研究随机分配哪些任务允许使用当时的 AI 工具。允许使用时，完成任务平均多花 19% 的时间。</p><p>一个数字数每小时的产出，一个数字量完成任务的耗时。参与者、任务和工具也不同。把两个百分数相减，对你的工期毫无解释力。</p>
+<figure><img src="units.png" alt="读百分数先看单位。两项研究各自回答一个问题，不能用两个数字直接相减。"><figcaption>读百分数先看单位。两项研究各自回答一个问题，不能用两个数字直接相减。</figcaption></figure>
+<details class="source"><summary>摘录　开源开发 · METR 2025 年随机试验</summary><div><p>Joel Becker、Nate Rush、Beth Barnes、David Rein · METR · 2025 年 7 月 10 日。以下为研究团队在结果部分的原句。</p><p>When developers are allowed to use AI tools, they take 19% longer to complete issues—a significant slowdown that goes against developer beliefs and expert forecasts.</p><p>译意 · 在这组任务里，获准使用 AI 工具时，开发者用时多 19%。这是与预期方向相反的一次观察。</p><p>16 位熟悉项目的开发者在自己的开源仓库处理 246 项任务。比较的是 2025 年初工具条件下完成任务的用时。论文 arXiv 2507.09089 与本说明报告的是同一实验。</p><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">打开原文 ↗</a></div></details>
+<p>资料夹里还有一份看起来很正式的论文。把作者、16 位参与者、246 项任务和研究方法对回去，就能认出这正是上一段的研究。Tome 在这一章保留论文和作者说明两个入口，只给这次试验记一次。</p>
+<details class="source"><summary>整理稿　同源核对 · 论文与作者说明</summary><div><p>Becker 等 · Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity · arXiv 2507.09089。</p><p>对照论文摘要和 METR 同年结果页，作者团队、16 位开发者、246 项任务和随机分配方式一致。两处分别保留，结论只计一份。这条记录说明去重过程，不是又一次独立复现。</p><a href="https://arxiv.org/abs/2507.09089" target="_blank" rel="noopener noreferrer">打开原文 ↗</a></div></details>
+<p>还要把时间写在旁边。2026 年的跟进说明提到，部分开发者不愿被分到不用 AI 的条件，选择参加的人可能已经变了。新一轮数据有加速迹象，研究团队也提醒估计并不可靠。因此不能把早期的 19% 当成今天的通用结论。</p>
+<details class="source"><summary>摘录　后续说明 · 为什么新结果还不能定论</summary><div><p>METR 团队 · 2026 年 2 月 24 日。下面是作者在后续说明中对新一轮结果的限定，节选自正文。</p><p>an unreliable signal of the current productivity effect of AI tools</p><p>译意 · 新实验对当前效率变化给出的信号并不可靠。</p><p>团队提到，一些开发者不愿参加可能被分到不用 AI 的实验。愿意参加的人可能不能代表所有使用者。新数据中有加速迹象，不能直接作为现状的精确估计。</p><a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener noreferrer">打开原文 ↗</a></div></details>
+<div class="lesson"><h3>下次怎么做</h3><p>把任务、比较对象、用时单位和交付标准放在同一行。要估自己的工期，就在相似任务里记录从开工到通过检查的总时间。</p><p>选两次相近的小任务，把找资料、生成、检查、返工分别计时。保留漏项数和最终交付物，再决定下一轮是否扩大。</p><p><strong>什么时候要例外？</strong>一次小试不能预测所有项目。内容难度变了、漏项增加了，或返工由同事承担了，单看自己的计时就会失真。</p></div>
+<div class="practice"><h3>换个场景试试</h3><p>甲说用 AI 一小时能整理更多工单，乙说用它写一份复杂报告要更久。你能宣布甲的工具更好吗？</p><details><summary>看一种做法</summary><p>先写清工作内容、单位和质量要求，两句话可以同时成立。</p><strong>如果条件变了呢？</strong><p>现在两人都在整理同类工单，乙的时间算到了复核结束，甲只计到生成。</p><details><summary>看看怎么调整</summary><p>把甲漏掉的复核和返工补回来，再按相同的通过条件比较，并保留质量差异。</p></details></details></div>
+<p class="bridge">我们答应同事把检查时间算进来。可这本书倒是生成了，一个不写代码的人要怎样查它？</p>
+<div class="flip"><a href="#contents">回目录</a><a href="#ch4">下一章　亲手验收　→</a></div></article>
+<article id="ch4" data-label="04　亲手验收"><div class="eyebrow">04　/　亲手验收</div><h2>我不懂代码，怎么知道电子书交对了？</h2>
+<p>周五下午，助手说“电子书已生成，所有链接都能打开”。你点进第三章，看到的却是第四章。这个故障是我给样书安排的一道考题。先想想，哪一句验收要求本来能拦住它？</p>
+<p>把文件暂时放在一边，先写一张只有五行的纸条。第一行写“十个版本”，第二行写“落选的文章”，第三行写“比较效率研究”。这些话来自交稿前的约定。假如你照着成品再抄一次目录，成品漏了一章，纸条就会跟着漏。</p><p>把目标说成眼前能看见的动作。点第三章，应当看到客服与开发者两项研究。打开开发者原文，应该能找到 246 项任务。返回时，还应回到那段讨论。你已经能测出一个很有价值的错误，完全不用先去学电子书的文件格式。</p>
+<details class="source"><summary>实测记录　交付检查 · 目录能点开还不够</summary><div><p>对象 · 本书公开版 EPUB。先把五个问题和章号写在书外，再核对书内目录、题目和每一章的出处。检查时按章号找目标，比较实际标题和书外清单。</p><p>对照 · 在内存里把第三章的入口改指向第四章。目标可以打开，但标题核对能识别这次错跳。成品文件未改动。</p><p>限制 · 这项检查能发现错跳。它不判断论证质量，也不代替在个人阅读设备上实际翻页。</p><a href="https://github.com/ink110/tome/blob/main/examples/ai-collaboration/verify.py">查看错跳测试 ↗</a></div></details>
+<p>我在测试副本里只改了一个地方。第三章的入口指向第四章，其他页面照旧存在。检查“有没有这个页面”仍然能通过，检查“打开后是不是第三章”却会失败。两项检查的差别，正是你能替读者把住的一关。</p><p>你也可以当场拿手里的版本试一下。去目录，点第三章，看看能不能找到 246。即使成功了，也还不能证明研究解读正确，更不能证明每台设备都能显示图片。</p><p>要是连正确答案长什么样都不知道呢？先向用过它的人借一份通过验收的成品，再借一份被退回的。请那个人指出决定退回的那一处差别。让助手照着同一条要求检查两份，暂时别告诉它哪份过了。两份都被判通过，说明你还没拿到能分辨好坏的标准。涉及专业责任的判断，最后仍请有资质的人签字。</p>
+<figure><img src="route.png" alt="编辑示意。两个地址都有页面，只有一个落点符合原先的约定。"><figcaption>编辑示意。两个地址都有页面，只有一个落点符合原先的约定。</figcaption></figure>
+<div class="route-test"><h3>试一次验收</h3><p>交稿约定是“点第三章能读到客服和开发者的研究”。你收到了两份目录，两份都能打开。点点看，哪份要退回？</p>
+   <details><summary>甲稿　打开第三章</summary><p>实际标题　我不懂代码，怎么知道电子书交对了？</p><p>需要退回。地址有效，却打开了第四章。</p></details>
+   <details><summary>乙稿　打开第三章</summary><p>实际标题　一边说效率提高，一边说更费时，该信谁？</p><p>标题吻合。<a href="#ch3">再去核对 246 项任务 →</a></p></details><small>上面是两种跳转结果的模拟，未改动你的书。</small></div>
+<div class="lesson"><h3>下次怎么做</h3><p>找一个独立于答案的参照物，然后给出一件必须成功和一件必须被拒绝的事。让系统把这两次结果都给你看。</p><p>现在就试。除了“文件能打开”，再写一个读者动作和你预期看见的具体文字或数字。</p><p><strong>什么时候要例外？</strong>如果连正确落点该是什么都说不清，请实际使用者给出一个过去的成功样本和一个失败样本。无人能核实的部分先标成待确认。</p></div>
+<div class="practice"><h3>换个场景试试</h3><p>AI 把一份课程搬到新网站，检查结果是所有链接均可打开。你会请老师给什么？</p><details><summary>看一种做法</summary><p>请老师拿出原有课程表，选一节课说出标题和一道特有的题，按课表核对实际内容。</p><strong>如果条件变了呢？</strong><p>老师说旧课表已经作废，今年合并过两节课。</p><details><summary>看看怎么调整</summary><p>先找本期确认的合并记录，再测那两节旧课各自指向哪里。旧课表可供找变化，不能直接当本期标准。</p></details></details></div>
+<p class="bridge">任务、材料和验收都走过了。最后只留一页，交给下一次开工时的自己。</p>
+<div class="flip"><a href="#contents">回目录</a><a href="#ch5">下一章　交出一页　→</a></div></article>
+<article id="ch5" data-label="05　交出一页"><div class="eyebrow">05　/　交出一页</div><h2>下次开工，怎样让 AI 少交八版？</h2>
+<p>同事又来问下周怎么排。你已经能给他一个小得多、也更可行的答案。先挑一件有过往成品、容易重试的工作。约好谁来验，什么时候算做完，再让 AI 起跑。</p>
+<p>如果下次还是做这本书，我会先把这段话贴给助手。</p><p>“读者是第一次带团队的设计师。他要决定下周试哪一种任务。先给两条会让他做不同决定的标题。每条放一条支持材料、一条反例，标明哪些是同一研究。把最可能漏掉的材料单独放在末尾。先别排十版封面。”</p><p>这么写以后，第一轮只需要你决定这本书敢对谁承诺什么。排版、生成和逐项比对可以继续交给助手。要是反例让你改了主意，你只损失两行标题。</p>
+<details class="source"><summary>整理稿　编辑模板 · 下次交稿只看这一页</summary><div><p>编者为本书拟定的交付模板，供试用。请按任务的代价和可逆性改写。</p><p>我要帮谁做什么决定？他最不能误会什么？</p><p>请先给两种会导致不同决定的方案。只列会改变选择的差异、最强反例和你倾向哪一个。</p><p>每条关键事实后面给出原文位置。标明哪些是原话、哪些是推测、哪些做过测试。列一项你排除了但可能值得重看的内容。</p><p>写出一个应该通过和一个应该失败的具体例子，给我能亲手重试的步骤。最后注明没验的部分，以及下一步由谁决定。</p></div></details>
+<p>这里有一张完成后的交接单，看看还有什么需要你判断。</p><p>待决定　能否把“每个人都能快 15%”放上封面？</p><p>建议　改成“哪些工作值得先交给 AI？” 保留客服研究的范围，附上开源开发的例子。代价是标题少了一个漂亮的数字。</p><p>证据　第三章收录了两项研究和后续说明。目录跳转的对照方法在第四章。</p><p>未确认　新工具在我们团队的效果如何，仍要做一次自己的试验。下周先试整理一份已有答案的周报，原稿照常保留。</p><p>比如上次自己整理花了 30 分钟。这次助手用了 2 分钟，你又花了 20 分钟核对、12 分钟找回一条漏掉的承诺。假设三段时间没有重叠，交到同事手上用了 34 分钟，你本人也用了 32 分钟。这些数字是演算。换成你自己的记录，你会继续用这套做法，还是先改掉最费时间的那一步？</p>
+<details class="source"><summary>整理稿　任务单 · 给第一次带团队的设计师</summary><div><p>编辑情境 · 为这本书设计的练习。十个备选标题和周五交稿的约定用于教学，未做读者实验。</p><p>周五要交给同事一本短书。他刚带团队，想决定下周先把哪类工作交给 AI。读完后，他得能挑一件事试，知道该记什么，也知道什么时候停。</p><p>最怕的误会是把一个团队的平均改善幅度，写成每个人都能得到的收益。不能为了让封面更醒目而省略研究范围。</p><p>先交两种会影响决策的写法。保留其他稿件，等关键问题决定后再排版。</p></div></details>
+<p>把这张单子放回开头。你仍然要读，只是把时间留给了有可能改主意的地方。真正交出去的是反复排版、归并材料和跑检查。留在你手里的，是这句话该不该写在封面上。</p>
+<div class="lesson"><h3>下次怎么做</h3><p>按还需要你做几个决定来安排同时开工的任务。没有新决定时，先让助手核对、补证、收尾。</p><p>明天选一个可撤回的小任务。先记你原本准备花多少时间，再记真实的检查与返工时间。下一次按实际用时安排。</p><p><strong>什么时候要例外？</strong>正在扩大损失的错误应立刻提醒。涉及对外承诺、删除原件或无法撤回的动作时，要先明确谁能批准。</p></div>
+<div class="practice"><h3>换个场景试试</h3><p>助手已排好十版海报，文案相同。你只剩十分钟，怎么交代下一轮？</p><details><summary>看一种做法</summary><p>先让它标出影响阅读顺序和关键信息的差异，挑两版。用同一任务检查日期与入口是否好找。</p><strong>如果条件变了呢？</strong><p>其中一版准备发给公众，活动日期却还没确定。</p><details><summary>看看怎么调整</summary><p>把公开发送单独停下来。先核对主办方确认的信息，再由有权限的人决定发布。</p></details></details></div>
+<p class="bridge">你可以从书末复制交接模板，删掉不需要的句子。让下一次合作从一个清楚的问题开始。</p>
+<div class="flip"><a href="#contents">回目录</a><a href="#handoff">拿走交接单　→</a></div></article>
+    <section id="handoff" class="note"><div class="eyebrow">全书附页</div><h2>下次只让 AI 交这一页</h2>
+    <div id="template"><p>我要帮谁做什么决定？他最不能误会什么？</p><p>请先给两种会导致不同决定的方案。只列会改变选择的差异、最强反例和你倾向哪一个。</p><p>每条关键事实后面给出原文位置。标明哪些是原话、哪些是推测、哪些做过测试。列一项你排除了但可能值得重看的内容。</p><p>写出一个应该通过和一个应该失败的具体例子，给我能亲手重试的步骤。最后注明没验的部分，以及下一步由谁决定。</p></div>
+    <button class="solid" data-copy="template">复制交接单</button> <span role="status"></span></section>
+    <p class="source-index">公开版保留短引文、翻译和原始链接。私人收藏只公开复核的汇总数据。<a href="https://github.com/ink110/tome/tree/main/examples/ai-collaboration">查看编书材料与验证脚本 ↗</a></p>
+  </div>
+</div>
+<section id="create">
+  <div class="wide create">
+    <div><div class="eyebrow">换成你的问题</div><h2>你想把什么读明白？</h2>
+    <p>给一个困惑、一位博主的主页，或一批笔记。Tome 是一组给 AI 助手用的技能。先安装，再把示例改成自己的问题发给助手。</p>
+    <a class="line" href="https://github.com/ink110/tome#快速开始">查看安装与使用方法 ↗</a></div>
+    <div><p id="query">用 Tome 帮我研究「我想弄懂的问题」。先读我提供的材料，再补找公开原文和反例。转述同一件事的文章合并，分歧保留，标出各自适用的条件。按我需要做的决定列目录，保留关键原话、配图和出处，最后交给我一本 EPUB 和一份离线网页。</p>
+    <button class="solid" data-copy="query">复制成书指令</button> <span role="status"></span>
+    <small>本页只供试读与复制。补找资料需要助手具备联网能力，并有权访问对应内容。</small></div>
+  </div>
+</section>
+</main>
+<footer class="wide"><a href="../../#tome">陈浮 · Ink 的作品</a><a href="#top">回到书封 ↑</a></footer>
 </body>
 </html>
